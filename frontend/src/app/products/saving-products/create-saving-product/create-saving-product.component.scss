@@ -10,3 +10,7 @@ fa-icon {
   position: relative;
   left: 5%;
 }
+
+:host ::ng-deep .mat-vertical-stepper-content {
+  margin-top: 0.5rem;
+}

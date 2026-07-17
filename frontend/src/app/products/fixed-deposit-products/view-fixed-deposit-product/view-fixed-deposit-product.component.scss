@@ -6,11 +6,18 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
+:host {
+  display: block;
+}
+
 .product-card {
   margin: 0 auto;
-  max-width: 80rem;
+  max-width: 90rem;
   width: 90%;
   padding: 0;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  box-shadow: var(--md-sys-elevation-1);
 
   .navigation-tabs {
     overflow: auto;
@@ -22,5 +29,5 @@
 }
 
 mat-card-content {
-  padding-bottom: 40px;
+  padding-bottom: var(--md-sys-spacing-6);
 }

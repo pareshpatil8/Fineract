@@ -6,34 +6,37 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-@use 'assets/styles/colours' as *;
+:host {
+  display: block;
+}
 
 h3,
 h4 {
-  font-weight: 500;
+  font-weight: var(--md-sys-typescale-title-small-weight);
+  color: var(--md-sys-color-on-surface);
 }
 
 h4 {
-  margin: 1em 0;
+  margin: var(--md-sys-spacing-4) 0;
 }
 
 mat-divider {
-  margin: 1em 0 2em;
+  margin: var(--md-sys-spacing-4) 0 var(--md-sys-spacing-5);
 }
 
 .margin-v {
-  margin: 1em 0;
+  margin: var(--md-sys-spacing-4) 0;
 }
 
 .margin-b {
-  margin: 0 0 1em;
+  margin: 0 0 var(--md-sys-spacing-4);
 }
 
 .margin-t {
-  margin-top: 1em;
+  margin-top: var(--md-sys-spacing-4);
 }
 
 .by-default {
-  color: rgba($status-approved, 0.7);
+  color: var(--md-sys-color-status-active);
   font-weight: 700;
 }

@@ -601,11 +601,16 @@
 
 mat-stepper {
   ::ng-deep .mat-vertical-content {
-    padding: 16px;
+    padding: 24px 24px 24px 36px;
   }
 
   ::ng-deep .mat-vertical-stepper-content {
-    padding-top: 16px;
+    margin-top: 32px;
+  }
+
+  ::ng-deep .mat-step-header {
+    padding: 16px 24px;
+    margin-bottom: 8px;
   }
 }
 
@@ -1015,9 +1020,10 @@ mat-card.mat-mdc-card {
     color: var(--md-sys-color-on-surface-variant);
     font-size: var(--md-sys-typescale-body-medium-size);
   }
-  .mat-mdc-select-arrow-wrapper {
-    transform: none !important;
 }
+
+.mat-mdc-select-arrow-wrapper {
+  transform: none !important;
 }
 
 // --- Dialogs ---
@@ -1179,7 +1185,7 @@ body table tbody tr:nth-child(even) {
 }
 
 .mat-mdc-select-arrow {
-  margin-bottom: 0.6rem;
+  margin-bottom: 0;
 }
 
 

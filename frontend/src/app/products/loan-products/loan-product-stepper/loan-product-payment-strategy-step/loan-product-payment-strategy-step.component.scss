@@ -6,7 +6,9 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
-@use 'assets/styles/colours' as *;
+:host {
+  display: block;
+}
 
 ::ng-deep .mat-tab-body-wrapper {
   width: 96%;
@@ -17,5 +19,5 @@
   padding: 0;
   margin: 0;
   justify-content: left;
-  color: $status-approved;
+  color: var(--md-sys-color-primary);
 }

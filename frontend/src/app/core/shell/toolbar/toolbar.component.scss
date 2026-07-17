@@ -119,6 +119,9 @@
   margin-top: 23px !important;
 }
 
-.logo{
+.logo {
+  height: 32px;
+  width: auto;
+  object-fit: contain;
   padding-right: 1rem;
 }

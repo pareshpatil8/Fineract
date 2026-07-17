@@ -11,3 +11,7 @@
   width: 96%;
   padding-bottom: 30px;
 }
+
+:host ::ng-deep .mat-vertical-stepper-content {
+  margin-top: 0.5rem;
+}

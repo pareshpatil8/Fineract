@@ -109,7 +109,7 @@ export class LoginComponent implements OnInit, OnDestroy {
   twoFactorAuthenticationRequired = false;
   /** Subscription to alerts. */
   alert$: Subscription;
-  logoPath = 'assets/images/ngcb_logo.svg';
+  logoPath = 'assets/images/rbi.svg';
   logoPathDark = 'assets/images/white-mifos.png';
   /** Subscription to theme changes. */
   theme$: Subscription;
@@ -231,7 +231,7 @@ export class LoginComponent implements OnInit, OnDestroy {
     if (environment.tenantLogoUrl && environment.tenantLogoUrl.trim() !== '') {
       this.logoPath = environment.tenantLogoUrl;
     } else {
-      this.logoPath = isTenantSpecific ? `assets/images/${tenant}_logo.svg` : 'assets/images/ngcb_logo.svg';
+      this.logoPath = isTenantSpecific ? `assets/images/${tenant}_logo.svg` : 'assets/images/rbi.svg';
     }
 
     // Set dark mode logo (env override takes priority)
@@ -243,7 +243,7 @@ export class LoginComponent implements OnInit, OnDestroy {
   }
 
   onLogoError(): void {
-    this.logoPath = 'assets/images/ngcb_logo.svg';
+    this.logoPath = 'assets/images/rbi.svg';
   }
 
   onLogoErrorDark(): void {

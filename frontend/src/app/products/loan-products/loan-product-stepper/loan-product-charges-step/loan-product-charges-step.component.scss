@@ -6,22 +6,44 @@
  * file, You can obtain one at http://mozilla.org/MPL/2.0/.
  */
 
+:host {
+  display: block;
+}
+
 table {
   width: 100%;
+
+  th {
+    font-weight: var(--md-sys-typescale-title-small-weight);
+    font-size: var(--md-sys-typescale-title-small-size);
+    color: var(--md-sys-color-on-surface-variant);
+    padding: var(--md-sys-spacing-3) var(--md-sys-spacing-4);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  td {
+    padding: var(--md-sys-spacing-3) var(--md-sys-spacing-4);
+    font-size: var(--md-sys-typescale-body-medium-size);
+    color: var(--md-sys-color-on-surface);
+  }
 }
 
 .mat-elevation-z1 {
-  margin: 1em 0 1.5em;
+  margin: var(--md-sys-spacing-4) 0 var(--md-sys-spacing-5);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+  overflow: hidden;
 }
 
 h3 {
-  font-weight: 500;
+  font-weight: var(--md-sys-typescale-title-small-weight);
+  color: var(--md-sys-color-on-surface);
 }
 
 mat-divider {
-  margin: 1em 0 2em;
+  margin: var(--md-sys-spacing-4) 0 var(--md-sys-spacing-5);
 }
 
 .margin-t {
-  margin-top: 1em;
+  margin-top: var(--md-sys-spacing-4);
 }
