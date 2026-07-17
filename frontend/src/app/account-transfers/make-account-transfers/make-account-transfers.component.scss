@@ -1,0 +1,238 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+.container {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.section-container {
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  font-size: var(--md-sys-typescale-title-medium-size);
+  font-weight: var(--md-sys-typescale-title-medium-weight);
+  color: var(--md-sys-color-on-surface);
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+
+  &.transfer-heading {
+    font-weight: 700;
+  }
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 0.75rem;
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(2, 50%);
+  }
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 4%, transparent);
+  }
+}
+
+.info-label {
+  flex: 0 0 40%;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.info-value {
+  flex: 1;
+  color: var(--md-sys-color-on-surface);
+}
+
+mat-divider {
+  margin: 1rem 0;
+}
+
+.interbank-section {
+  margin-bottom: 1rem;
+}
+
+.beneficiary-preview,
+.beneficiary-summary {
+  margin-top: 1rem;
+}
+
+.transfer-form {
+  margin-top: 1rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 1rem;
+
+  @media (width >= 768px) {
+    grid-template-columns: repeat(2, 1fr); /* stylelint-disable-line unit-allowed-list */
+    gap: 1.5rem;
+  }
+}
+
+.form-row {
+  display: contents;
+}
+
+.form-field {
+  width: 100%;
+  margin-bottom: 0.5rem;
+
+  &:nth-child(odd) {
+    @media (width >= 768px) {
+      margin-right: 0.5rem;
+    }
+  }
+
+  &:nth-child(even) {
+    @media (width >= 768px) {
+      margin-left: 0.5rem;
+    }
+  }
+
+  &.description-field {
+    grid-column: 1 / -1;
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+  }
+}
+
+::ng-deep .mat-form-field {
+  width: 100%;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  margin-top: 1rem;
+
+  @media (width <= 576px) {
+    flex-direction: column;
+  }
+
+  button {
+    min-width: 120px;
+
+    @media (width <= 576px) {
+      width: 100%;
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  .cancel-button {
+    background-color: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+    box-shadow: var(--md-sys-elevation-1);
+
+    &:hover {
+      background-color: var(--md-sys-color-surface-container-high);
+      box-shadow: var(--md-sys-elevation-2);
+    }
+  }
+
+  .primary-button {
+    background-color: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+    font-weight: normal;
+    border: none;
+    box-shadow: none;
+
+    &:hover {
+      background-color: var(--md-sys-color-surface-container-high);
+      box-shadow: var(--md-sys-elevation-2);
+    }
+  }
+}
+
+.step-actions {
+  padding: 1rem 0;
+}
+
+.transfer-status-container {
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+.status-icon {
+  margin-bottom: 1rem;
+
+  &.success {
+    color: var(--md-sys-color-status-active);
+  }
+
+  &.error {
+    color: var(--md-sys-color-error);
+  }
+}
+
+.status-title {
+  font-size: var(--md-sys-typescale-headline-small-size);
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+
+.success-text {
+  color: var(--md-sys-color-status-active);
+}
+
+.error-text {
+  color: var(--md-sys-color-error);
+}
+
+.status-message {
+  font-size: var(--md-sys-typescale-body-small-size);
+  margin-bottom: 1.5rem;
+}
+
+.transfer-summary {
+  text-align: left;
+  margin-top: 1.5rem;
+}
+
+.spinner-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 300px;
+}
+
+::ng-deep .mat-form-field-flex {
+  align-items: center;
+}
+
+.transfer-form .form-field {
+  margin-bottom: 1rem;
+}
+
+.readonly-field {
+  background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 2%, transparent);
+  cursor: not-allowed;
+}
+
+::ng-deep .mat-input-element {
+  font-size: var(--md-sys-typescale-body-medium-size);
+}

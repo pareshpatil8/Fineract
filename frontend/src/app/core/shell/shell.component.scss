@@ -1,0 +1,42 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+#mifosx-shell-container {
+  max-width: 100%;
+
+  flex: 1;
+
+  .sidebar-panel {
+    min-height: 100vh;
+    overflow: auto;
+    background-color: #041631;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .sidebar-full {
+    width: 15rem;
+  }
+
+  .sidebar-compact {
+    width: 4.5rem;
+  }
+}
+
+.sidenav {
+  overflow-x: hidden;
+}
+
+.main-shell-container{
+  display: flex;
+  flex-direction: column;
+  height: 100%;  
+}
+.side-nav-container{
+  height: 100%;
+  background: var(--rbt-app-background, #eef2f8);
+}

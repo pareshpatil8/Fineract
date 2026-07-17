@@ -1,0 +1,82 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+.config-wizard-container {
+  padding: var(--md-sys-spacing-6);
+  max-width: 800px;
+
+  h1 {
+    margin: 0 0 var(--md-sys-spacing-6);
+    text-align: center;
+    font-size: var(--md-sys-typescale-headline-small-size);
+    font-weight: var(--md-sys-typescale-headline-small-weight);
+    color: var(--md-sys-color-on-surface);
+  }
+}
+
+.config-wizard-actions {
+  padding: var(--md-sys-spacing-4) 0 0 !important;
+  margin: 0 !important;
+  justify-content: center;
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+
+  button {
+    min-width: 180px;
+    height: 40px;
+  }
+}
+
+.config-wizard-content {
+  padding: 0 !important;
+  margin-bottom: var(--md-sys-spacing-6);
+
+  .description {
+    text-align: center;
+    font-size: var(--md-sys-typescale-body-large-size);
+    margin: 0 0 var(--md-sys-spacing-8);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .buttons-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--md-sys-spacing-4);
+    margin-bottom: var(--md-sys-spacing-8);
+
+    button {
+      flex: 1 1 calc(33.333% - 11px);
+      min-width: 180px;
+      height: 48px;
+      text-transform: none;
+
+      @media (width < 768px) {
+        flex: 1 1 calc(50% - 8px);
+      }
+
+      @media (width < 480px) {
+        flex: 1 1 100%;
+      }
+    }
+  }
+
+  .progress-section {
+    margin-top: var(--md-sys-spacing-8);
+
+    .progress-label {
+      font-size: var(--md-sys-typescale-body-medium-size);
+      font-weight: 500;
+      margin: 0 0 var(--md-sys-spacing-3);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    mat-progress-bar {
+      height: 8px;
+      border-radius: var(--md-sys-shape-corner-full);
+    }
+  }
+}

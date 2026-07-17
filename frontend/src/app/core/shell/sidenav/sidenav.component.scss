@@ -1,0 +1,330 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+$sidebar-bg: #041631;
+$sidebar-text: #ffffff;
+$sidebar-text-muted: rgba(255, 255, 255, 0.6);
+$sidebar-divider: rgba(255, 255, 255, 0.1);
+$sidebar-hover: rgba(255, 255, 255, 0.06);
+$sidebar-active: #1d4ed8;
+$sidebar-icon: rgba(255, 255, 255, 0.85);
+
+.sidebar-full,
+.sidebar-compact {
+  .navigation-panel {
+    width: 100%;
+    height: 100%;
+    padding-top: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background-color: $sidebar-bg;
+    color: $sidebar-text;
+
+    --mat-list-list-item-label-text-color: #{$sidebar-text};
+    --mat-list-list-item-leading-icon-color: #{$sidebar-icon};
+    --mat-list-list-item-hover-label-text-color: #{$sidebar-text};
+    --mat-list-list-item-focus-label-text-color: #{$sidebar-text};
+  }
+
+  img {
+    max-width: 100%;
+  }
+
+  .app-brand {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 16px 20px;
+    max-width: 15rem;
+    z-index: 9999;
+    cursor: pointer;
+    gap: 10px;
+
+    .app-logo {
+      width: auto;
+      height: 32px;
+      flex-shrink: 0;
+    }
+
+    .app-logo-text {
+      width: auto;
+      height: auto;
+      font-size: 16px;
+      font-weight: 600;
+      color: $sidebar-text;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .app-user {
+    text-align: center;
+    width: 100%;
+    padding: 12px 20px 8px;
+    margin-bottom: 4px;
+
+    .app-user-photo {
+      width: 44px;
+      margin: 0 auto 6px;
+      height: 44px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      padding: 2px;
+      border-radius: 50%;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .app-user-name {
+      display: block;
+      font-size: 12px;
+      font-weight: 400;
+      color: $sidebar-text-muted;
+      margin-bottom: 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .app-user-controls {
+      .mat-icon-button {
+        .xs-button {
+          height: 20px;
+          width: 20px;
+          line-height: 20px;
+          margin: 4px;
+        }
+      }
+
+      .text-muted {
+        color: $sidebar-text-muted;
+      }
+    }
+  }
+
+  .nav-item-sep {
+    span {
+      padding: 16px 0 6px 16px;
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: $sidebar-text-muted;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+  }
+
+  .app-sidenav {
+    padding: 0 10px;
+
+    .icon-menu {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      padding: 4px 0;
+
+      .mat-divider {
+        margin: 4px 0;
+        border-color: $sidebar-divider;
+      }
+
+      .icon-menu-title {
+        padding-left: 0;
+        margin-left: -8px;
+      }
+
+      .icon-menu-item {
+        display: inline-block;
+
+        button {
+          min-width: auto;
+          margin: 4px;
+          border-radius: 8px;
+          background-color: rgba(255, 255, 255, 0.08);
+          color: $sidebar-text;
+          box-shadow: none;
+          transition:
+            background-color 0.2s ease,
+            color 0.2s ease;
+
+          &:hover {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: $sidebar-text;
+          }
+        }
+      }
+    }
+
+    .nav-item-sep {
+      padding: 0;
+      margin: 4px 0;
+
+      mat-divider {
+        border-color: $sidebar-divider;
+      }
+    }
+
+    mat-nav-list,
+    .mat-nav-list,
+    .mat-mdc-nav-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      mat-list-item,
+      .mat-mdc-list-item {
+        color: $sidebar-text !important;
+        border-radius: 8px !important;
+        margin-bottom: 2px;
+        height: 42px;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
+
+        .mdc-list-item__content,
+        .mdc-list-item__primary-text {
+          color: $sidebar-text !important;
+        }
+
+        &:hover {
+          background-color: $sidebar-hover;
+        }
+
+        &.active-menu {
+          background-color: $sidebar-active !important;
+          color: #ffffff !important;
+
+          .mdc-list-item__content,
+          .mdc-list-item__primary-text,
+          fa-icon,
+          .mat-icon,
+          mat-icon {
+            color: #ffffff !important;
+          }
+        }
+
+        .mat-icon,
+        mat-icon {
+          height: 24px;
+          width: 24px;
+          font-size: 18px;
+          color: $sidebar-icon;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        a[matLine],
+        .mat-line {
+          font-size: 14px;
+          font-weight: 500;
+          color: $sidebar-text !important;
+        }
+      }
+    }
+  }
+}
+
+.sidebar-compact {
+  .navigation-panel {
+    padding-top: 8px;
+  }
+  .toggle-button {
+    
+  }
+  .app-brand {
+    justify-content: center;
+    padding: 12px 4px;
+
+    .app-logo {
+      margin: auto;
+      height: 28px;
+    }
+
+    .app-logo-text {
+      display: none;
+    }
+  }
+
+  .app-user {
+    display: none;
+  }
+
+  .app-sidenav {
+    padding: 0 6px;
+
+    .nav-item-sep {
+      span {
+        display: none;
+      }
+    }
+
+    .icon-menu {
+      padding: 8px 0 0;
+      width: 100%;
+
+      .nav-item-sep {
+        display: none;
+      }
+
+      span {
+        display: none;
+      }
+    }
+
+    mat-nav-list .mat-mdc-list-item,
+    .mat-mdc-nav-list .mat-mdc-list-item {
+      border-radius: 10px !important;
+      height: 40px;
+      justify-content: center;
+
+      a[matLine],
+      .mat-line {
+        display: none;
+      }
+
+      .mat-icon,
+      mat-icon {
+        margin: 0 auto;
+      }
+    }
+  }
+}
+.toggle-button mat-icon:hover {
+  background: grey;
+  border-radius: 1rem;
+}
+
+.sidebar-full {
+  .navigation-panel {
+    padding-top: 0;
+  }
+  .toggle-button {
+    position: absolute;
+    z-index: 100;
+    top: 93%;
+    left: 79%;
+    height: 0 !important;
+    width: 0 !important;
+  }
+
+  .app-sidenav {
+    .icon-menu {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 8px 4px;
+    }
+  }
+}

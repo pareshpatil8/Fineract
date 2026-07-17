@@ -1,0 +1,1193 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+@use 'theme/design-tokens';
+@use 'theme/mifosx-theme';
+@use 'theme/material-web' as *;
+@use 'theme/pictonblue-yellowgreen' as *;
+@use 'theme/indigo-pink' as *;
+@use 'theme/pink-bluegrey' as *;
+@use 'theme/deeppurple-amber' as *;
+@use 'theme/purple-green.scss' as *;
+@use 'assets/styles/helper';
+@use 'assets/styles/loader';
+@use 'lightgallery/scss/lightgallery' as *;
+@use 'lightgallery/scss/lg-thumbnail' as *;
+@use 'lightgallery/scss/lg-zoom' as *;
+@use 'lightgallery/scss/lg-fullscreen' as *;
+@use 'app/core/error-handler/error-handler.component';
+
+// Global Imports
+
+/* You can add global styles to this file, and also import other style files */
+
+.custom-snackbar-top-right {
+  top: 48px !important;
+  right: 24px !important;
+  left: auto !important;
+  transform: none !important;
+  position: fixed !important;
+  z-index: 9999;
+}
+
+// ===== Material Select Panel Styles (Material Design 3) =====
+.mat-mdc-select-panel {
+  background: var(--md-sys-color-surface-container);
+  border-radius: var(--md-sys-shape-corner-small);
+  box-shadow: var(--md-sys-elevation-2);
+
+  .mat-mdc-option {
+    font-size: var(--md-sys-typescale-body-medium-size);
+    min-height: 48px;
+    padding: 0 var(--md-sys-spacing-4);
+    color: var(--md-sys-color-on-surface);
+    transition: background-color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+    }
+
+    &.mat-mdc-option-active {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent);
+    }
+
+    &.mdc-list-item--selected {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary) 12%, transparent);
+      color: var(--md-sys-color-primary);
+      font-weight: var(--md-sys-typescale-label-large-weight);
+    }
+
+    .mdc-list-item__primary-text {
+      color: inherit;
+    }
+  }
+}
+
+.scrollbar-styling {
+  scrollbar-width: thin;
+  scrollbar-color: #889 #f1f1f1;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  border-radius: 4px;
+  border: none;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #889;
+  border-radius: 2rem;
+
+  &:hover {
+    background: #555;
+  }
+}
+
+/* === Global Layout Utilities === */
+
+.layout-row-wrap {
+  display: flex;
+  flex-flow: row wrap;
+}
+
+.layout-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.layout-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.align-flex-end {
+  justify-content: flex-end;
+}
+
+.flex-align-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.responsive-column {
+  @media (width <=768px) {
+    flex-direction: column;
+  }
+}
+
+.gap-2px {
+  gap: 2%;
+}
+
+.gap-5px {
+  gap: 5px;
+}
+
+.gap-20px {
+  gap: 20px;
+}
+
+.gap-25px {
+  gap: 25px;
+}
+
+.gap-32px {
+  gap: 32px;
+}
+
+.gap-40px {
+  gap: 40px;
+}
+
+.align-start {
+  justify-content: flex-start;
+}
+
+.align-end {
+  justify-content: flex-end;
+}
+
+.align-center-start {
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.align-center {
+  justify-content: center;
+}
+
+.align-center-center {
+  justify-content: center;
+  align-items: center;
+}
+
+.align-between {
+  justify-content: space-between;
+}
+
+.align-items-center {
+  align-items: center;
+}
+
+.align-start-baseline {
+  align-items: baseline;
+  justify-content: flex-start;
+}
+
+.layout-align-end {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.align-start-center {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.align-start-start {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.layout-align-center {
+  align-items: center;
+  justify-content: center;
+}
+
+.layout-gt-sm-row {
+  @media (width >=600px) {
+    flex-direction: row;
+  }
+}
+
+.align-gt-sm-start-center {
+  @media (width >=600px) {
+    justify-content: flex-start;
+    align-items: center;
+  }
+}
+
+.flex-auto {
+  flex: 0.1 0 auto;
+}
+
+.flex-3-auto {
+  flex: 3 0 auto;
+}
+
+.flex-4 {
+  flex: 0 0 4%;
+}
+
+.flex-5 {
+  flex: 0 0 5%;
+}
+
+.flex-8 {
+  flex: 0 0 8%;
+}
+
+.flex-9 {
+  flex: 0 0 9%;
+}
+
+.flex-10 {
+  flex: 0 0 10%;
+}
+
+.flex-13 {
+  flex: 0 0 13%;
+}
+
+.flex-14 {
+  flex: 0 0 12%;
+}
+
+.flex-15 {
+  flex: 0 0 15%;
+}
+
+.flex-16 {
+  flex: 0 0 16%;
+}
+
+.flex-18 {
+  flex: 0 0 18%;
+}
+
+.flex-20 {
+  flex: 0 0 20%;
+}
+
+.flex-23 {
+  flex: 0 0 23%;
+}
+
+.flex-24 {
+  flex: 0 0 24%;
+}
+
+.flex-25 {
+  flex: 0 0 25%;
+}
+
+.flex-28 {
+  flex: 0 0 28%;
+}
+
+.flex-29 {
+  flex: 0 0 29%;
+}
+
+.flex-30 {
+  flex: 0 0 30%;
+}
+
+.flex-31 {
+  flex: 0 0 31%;
+}
+
+.flex-32 {
+  flex: 0 0 32%;
+}
+
+.flex-33 {
+  flex: 0 0 33%;
+}
+
+.flex-34 {
+  flex: 0 0 34%;
+}
+
+.flex-38 {
+  flex: 0 0 38%;
+}
+
+.flex-40 {
+  //flex: 0 0 40%;
+  flex: 1;
+  width: 40%;
+}
+
+.flex-43 {
+  flex: 0 0 43%;
+}
+
+.flex-45 {
+  flex: 0 0 45%;
+}
+
+.flex-46 {
+  flex: 0 0 46%;
+}
+
+.flex-47 {
+  flex: 0 0 47%;
+}
+
+.flex-48 {
+  flex: 0 0 48%;
+}
+
+@media (width <=768px) {
+  .hide-lt-md {
+    display: none !important;
+  }
+}
+
+.flex-49 {
+  flex: 0 0 49%;
+}
+
+.flex-50 {
+  flex: 0 0 50%;
+  margin-bottom: 1rem;
+}
+
+.flex-53 {
+  flex: 0 0 53%;
+}
+
+.flex-60 {
+  // flex: 0 0 60%;
+  flex: 1;
+  width: 60%;
+}
+
+.flex-63 {
+  flex: 0 0 63%;
+}
+
+.flex-65 {
+  flex: 0 0 65%;
+}
+
+.flex-67 {
+  flex: 0 0 67%;
+}
+
+.flex-68 {
+  flex: 0 0 68%;
+}
+
+.flex-70 {
+  flex: 0 0 70%;
+}
+
+.flex-73 {
+  flex: 0 0 73%;
+}
+
+.flex-75 {
+  flex: 0 0 75%;
+}
+
+.flex-83 {
+  flex: 0 0 83%;
+}
+
+.flex-90 {
+  flex: 0 0 90%;
+}
+
+.flex-94 {
+  flex: 0 0 94%;
+}
+
+.flex-95 {
+  flex: 0 0 95%;
+}
+
+.flex-96 {
+  flex: 0 0 96%;
+}
+
+@media screen and (width <=599px) {
+  .flex-xs-15 {
+    flex: 0 0 15%;
+    max-width: 15%;
+  }
+}
+
+@media screen and (width >=600px) and (width <=959px) {
+  .flex-sm-10 {
+    flex: 0 0 10%;
+    max-width: 10%;
+  }
+}
+
+@media screen and (width >=960px) and (width <=1279px) {
+  .flex-md-5 {
+    flex: 0 0 5%;
+    max-width: 5%;
+  }
+}
+
+.hide-lt-sm {
+  @media (width <=599px) {
+    display: none !important;
+  }
+}
+
+.flex-98 {
+  flex: 0 0 98%;
+}
+
+.flex-100 {
+  flex: 0 0 100%;
+  width: 100%;
+}
+
+.flex-contents {
+  display: contents;
+  flex: 1;
+}
+
+.flex-fill {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+.gap-8px {
+  gap: 8px;
+}
+
+.gap-10px {
+  gap: 10px;
+}
+
+.gap-12px {
+  gap: 12px;
+}
+
+.gap-1percent {
+  gap: 1%;
+}
+
+.gap-2percent {
+  gap: 2%;
+}
+
+.gap-3percent {
+  gap: 3%;
+}
+
+.gap-4percent {
+  gap: 4%;
+}
+
+.gap-5percent {
+  gap: 5%;
+}
+
+.gap-15percent {
+  gap: 15%;
+}
+
+.gap-20percent {
+  gap: 20%;
+}
+
+.gap-25percent {
+  gap: 25%;
+}
+
+.gap-70percent {
+  gap: 70%;
+}
+
+.flex {
+  flex: 1 1 0%;
+}
+
+.layout-row-reverse {
+  display: flex;
+  flex-direction: row-reverse;
+}
+
+.flex-gt-sm-30 {
+  @media (width >=600px) {
+    flex: 1 0 30%;
+  }
+}
+
+@media (width <=1199px) {
+  .hide-lt-lg {
+    display: none !important;
+  }
+}
+
+@media (width <=768px) {
+  .flex-25 {
+    flex: 0 0 50%;
+  }
+}
+
+@media (width <=599px) {
+  .layout-xs-column {
+    flex-direction: column;
+  }
+}
+
+.flex-50-minus-25px {
+  flex: 1 1 calc(50% - 25px);
+}
+
+.flex-85-minus-20px {
+  flex: 1 1 calc(85% - 20px);
+}
+
+.flex-90-minus-20px {
+  flex: 1 1 calc(90% - 20px);
+}
+
+.layout-lt-md-column {
+  @media (width <=768px) {
+    flex-direction: column;
+  }
+}
+
+.layout-column.lt-md {
+  @media (width <=599px) {
+    flex-direction: column !important;
+  }
+}
+
+.responsive-flex-full {
+  @media (width <=768px) {
+    flex: 0 0 100% !important;
+  }
+}
+
+.align-space-evenly-center {
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.mat-mdc-form-field {
+  margin-bottom: var(--md-sys-spacing-4);
+
+  .mat-mdc-input-element::placeholder {
+    font-size: var(--md-sys-typescale-body-medium-size) !important;
+    color: var(--md-sys-color-on-surface-variant) !important;
+  }
+
+  .mdc-floating-label {
+    font-size: var(--md-sys-typescale-body-medium-size) !important;
+    top: 50% !important;
+  }
+}
+
+mat-stepper {
+  ::ng-deep .mat-vertical-content {
+    padding: 16px;
+  }
+
+  ::ng-deep .mat-vertical-stepper-content {
+    padding-top: 16px;
+  }
+}
+
+@media (width <=768px) {
+  .flex-lt-md-50 {
+    flex: 0 0 50%;
+  }
+}
+
+@media (width <=768px) {
+  .flex-50-lt-md {
+    flex: 0 0 50%;
+  }
+}
+
+@media (width <=599px) {
+  .layout-column-xs {
+    flex-direction: column !important;
+  }
+}
+
+.menu-explanation {
+  font-size: 14px;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+.menu-list-item-content {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+}
+
+.menu-left-section {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.menu-right-section fa-icon {
+  z-index: 1000;
+}
+
+.menu-right-section {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+mat-nav-list {
+  overflow: hidden;
+
+  mat-list-item {
+    overflow: hidden;
+
+    .mat-list-item-content {
+      overflow: hidden;
+    }
+  }
+}
+
+.content {
+  display: contents;
+  flex: 1;
+}
+
+mifosx-notifications-page td {
+  text-align: center;
+  padding: 16px;
+  color: #999;
+}
+
+.red {
+  color: red;
+}
+
+// ===== Global Delete/Trash Icon Styling =====
+// Makes standalone delete icons red, but keeps them white inside warn (red) buttons
+.fa-trash {
+  color: #f44336 !important;
+}
+
+.mat-mdc-raised-button.mat-warn .fa-trash {
+  color: inherit !important;
+}
+
+// Keep tighter icon spacing only inside Material buttons
+.mat-mdc-button-base .m-r-10 {
+  margin-right: 4px;
+}
+
+.full-width-flex {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+}
+
+/* Global overflow helpers to avoid repeated component overrides */
+.overflow-hidden {
+  overflow: hidden;
+}
+
+mat-card {
+  overflow: hidden;
+}
+
+.layout-row.responsive-column {
+  overflow: hidden;
+
+  > [class] {
+    overflow: hidden;
+  }
+}
+
+.dark-theme {
+  .tox.tox-tinymce {
+    border-color: var(--md-sys-color-outline-variant) !important;
+  }
+
+  .tox .tox-editor-header,
+  .tox .tox-toolbar-overlord,
+  .tox .tox-toolbar,
+  .tox .tox-toolbar__overflow,
+  .tox .tox-toolbar__primary {
+    background-color: var(--md-sys-color-surface-container) !important;
+  }
+
+  .tox .tox-tbtn {
+    background-color: transparent !important;
+    color: var(--md-sys-color-on-surface) !important;
+
+    svg {
+      fill: var(--md-sys-color-on-surface) !important;
+    }
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent) !important;
+    }
+
+    &:focus {
+      background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent) !important;
+    }
+  }
+
+  .tox .tox-tbtn--bevel {
+    background: transparent !important;
+  }
+
+  .tox .tox-tbtn--select {
+    background-color: transparent !important;
+  }
+
+  .tox .tox-split-button {
+    background-color: transparent !important;
+
+    &:hover {
+      box-shadow: none !important;
+    }
+  }
+
+  .tox .tox-edit-area {
+    background-color: var(--md-sys-color-surface-container) !important;
+
+    iframe {
+      background-color: transparent !important;
+    }
+  }
+
+  .tox .tox-sidebar-wrap {
+    background-color: var(--md-sys-color-surface-container) !important;
+  }
+
+  .tox .tox-menubar {
+    background-color: var(--md-sys-color-surface-container) !important;
+  }
+
+  .tox .tox-menu {
+    background-color: var(--md-sys-color-surface-container) !important;
+    border-color: var(--md-sys-color-outline-variant) !important;
+  }
+
+  .tox .tox-collection__item {
+    color: var(--md-sys-color-on-surface) !important;
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent) !important;
+    }
+  }
+
+  .tox .tox-statusbar {
+    background-color: var(--md-sys-color-surface-container) !important;
+    border-color: var(--md-sys-color-outline-variant) !important;
+    color: var(--md-sys-color-on-surface-variant) !important;
+  }
+}
+
+.app-sidenav {
+  .mat-mdc-nav-list .mat-mdc-list-item {
+    .mdc-list-item__primary-text {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    [matlisticon] {
+      flex-shrink: 0;
+      width: 24px;
+      min-width: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      fa-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .fa {
+        display: inline-block;
+        width: 1em;
+        text-align: center;
+      }
+    }
+  }
+}
+
+/* Print styles — hide app shell, show only receipt content */
+@media print {
+  mat-sidenav,
+  mifosx-toolbar,
+  mifosx-breadcrumb,
+  mifosx-footer,
+  .sidebar-panel,
+  .mat-mdc-tab-header,
+  .mat-stepper-vertical-line,
+  .mat-step-header {
+    display: none !important;
+  }
+
+  mat-sidenav-content.sidenav {
+    margin-left: 0 !important;
+  }
+
+  body,
+  html {
+    background: #fff !important;
+  }
+
+  @page {
+    /* stylelint-disable-next-line unit-allowed-list */
+    margin: 1.5cm;
+  }
+}
+
+// Breach select panel
+.breach-select-panel {
+  min-width: min(480px, calc(100vw - 32px)) !important;
+  max-width: calc(100vw - 32px);
+
+  .mat-mdc-option {
+    .mdc-list-item__primary-text {
+      display: flex;
+      width: 100%;
+      min-width: 0;
+    }
+  }
+}
+
+// ===== MD3 Design Token Global Component Overrides =====
+
+// --- Form Controls (aligned to Figma Design System) ---
+.mat-mdc-form-field {
+  .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    background-color: white;
+    border: var(--rbt-stroke-width-1, 1px) solid var(--rbt-stroke-color-01, #CECECE);
+    height: 2rem;
+  }
+  .mat-mdc-form-field-flex {
+    height: inherit;
+    .mat-mdc-form-field-infix {
+      min-height: 2rem;
+      padding-top: 8px;
+      // padding-bottom: 0;
+    }
+
+    .mat-mdc-text-field-wrapper.mat-mdc-form-field-flex.mat-mdc-floating-label {
+      top: 50% !important;
+    }
+    textarea{
+      height: auto !important;
+      min-height: auto !important;
+    }
+  }
+
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__leading,
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__notch,
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__trailing {
+    border-color: #CECECE;
+  }
+
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled):hover .mdc-notched-outline__leading,
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled):hover .mdc-notched-outline__notch,
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled):hover .mdc-notched-outline__trailing {
+    border-color: #B1B1B1 !important;
+  }
+
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused .mdc-notched-outline .mat-mdc-notch-piece{
+  border-width: 1px !important;
+}
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused .mdc-notched-outline__leading,
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused .mdc-notched-outline__notch,
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled).mdc-text-field--focused .mdc-notched-outline__trailing {
+    border-color:#0446AF;
+  }
+}
+
+// --- Data Tables (aligned to Figma Design System) ---
+.mat-mdc-table {
+  background-color: var(--md-sys-color-surface);
+  // border-radius: var(--md-sys-shape-corner-medium);
+  overflow: hidden;
+
+  .mat-mdc-header-row {
+    // background-color: var(--md-sys-color-surface-container);
+    height: auto;
+
+    .mat-mdc-header-cell {
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: var(--md-sys-typescale-title-small-size);
+      font-weight: var(--md-sys-typescale-title-small-weight);
+      letter-spacing: var(--md-sys-typescale-title-small-tracking);
+      border-bottom-color: var(--md-sys-color-outline-variant);
+    }
+  }
+
+  .mat-mdc-row {
+    transition: background-color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+    height: auto;
+
+    &:hover {
+      background-color: #fff;
+    }
+
+    .mat-mdc-cell {
+      color: var(--md-sys-color-on-surface);
+      font-size: var(--md-sys-typescale-body-medium-size);
+      border-bottom-color: var(--md-sys-color-outline-variant);
+    }
+  }
+
+  .mat-mdc-no-data-row td {
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-body-medium-size);
+    padding: var(--md-sys-spacing-6);
+    text-align: center;
+  }
+
+  .mat-sort-header-arrow {
+    opacity: 1;
+    color: #737373;
+  }
+
+  .mat-sort-header-content {
+    font-size: 12px;
+    font-weight: 700;
+    color: #5B5D61 !important;
+	}
+
+  .mat-sort-header-arrow svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+// --- Paginator ---
+.mat-mdc-paginator {
+  background-color: var(--md-sys-color-surface);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+
+  .mat-mdc-paginator-container{
+    min-height: auto !important;
+  }
+}
+
+// --- Cards (aligned to Figma Design System) ---
+mat-card.mat-mdc-card {
+  background-color: var(--md-sys-color-surface-container-lowest);
+  border: var(--rbt-stroke-width-1, 1px) solid var(--rbt-stroke-color-01, #CECECE);
+  color: var(--md-sys-color-on-surface);
+  box-shadow: none;
+
+  .mat-mdc-card-title {
+    font-size: var(--md-sys-typescale-title-large-size);
+    font-weight: var(--md-sys-typescale-title-large-weight);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .mat-mdc-card-subtitle {
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-body-medium-size);
+  }
+  .mat-mdc-select-arrow-wrapper {
+    transform: none !important;
+}
+}
+
+// --- Dialogs ---
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  background-color: var(--md-sys-color-surface-container-high);
+  border-radius: 4px;
+  color: var(--md-sys-color-on-surface);
+}
+
+// --- Tabs ---
+.mat-mdc-tab-group {
+  .mat-mdc-tab-header {
+    border-bottom-color: var(--md-sys-color-outline-variant);
+  }
+
+  .mat-mdc-tab:not(.mat-mdc-tab-disabled) .mdc-tab__text-label {
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-title-small-size);
+    font-weight: var(--md-sys-typescale-title-small-weight);
+  }
+
+  .mat-mdc-tab:not(.mat-mdc-tab-disabled).mdc-tab--active .mdc-tab__text-label {
+    color: var(--md-sys-color-primary);
+  }
+
+  .mat-mdc-tab-body-content {
+    padding: var(--md-sys-spacing-4);
+  }
+}
+
+// --- Buttons (MD3 token-aligned) ---
+.mat-mdc-raised-button.mat-primary {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  border-radius: var(--md-sys-shape-corner-full);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  letter-spacing: var(--md-sys-typescale-label-large-tracking);
+}
+
+.mat-mdc-raised-button.mat-warn {
+  background-color: var(--md-sys-color-error);
+  color: var(--md-sys-color-on-error);
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+.mat-mdc-outlined-button {
+  border-color: var(--md-sys-color-outline);
+  color: var(--md-sys-color-primary);
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+// --- Stepper (MD3) ---
+.mat-stepper-horizontal,
+.mat-stepper-vertical {
+  background-color: var(--md-sys-color-surface);
+
+  .mat-step-header {
+    .mat-step-icon {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+    }
+
+    .mat-step-icon-state-edit {
+      background-color: var(--md-sys-color-primary);
+    }
+
+    .mat-step-label {
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: var(--md-sys-typescale-title-small-size);
+
+      &.mat-step-label-active {
+        color: var(--md-sys-color-on-surface);
+      }
+
+      &.mat-step-label-selected {
+        color: var(--md-sys-color-on-surface);
+        font-weight: var(--md-sys-typescale-title-small-weight);
+      }
+    }
+  }
+}
+
+// --- Chips ---
+.mat-mdc-chip {
+  background-color: var(--md-sys-color-surface-container-low);
+  color: var(--md-sys-color-on-surface-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+
+  &.mat-mdc-chip-selected {
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+}
+
+// --- Tooltip ---
+.mat-mdc-tooltip .mdc-tooltip__surface {
+  background-color: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+// --- Snackbar ---
+.mat-mdc-snack-bar-container .mdc-snackbar__surface {
+  background-color: var(--md-sys-color-inverse-surface);
+  color: var(--md-sys-color-inverse-on-surface);
+  border-radius: var(--md-sys-shape-corner-extra-small);
+}
+
+[class*='mat-elevation-'] {
+  box-shadow: none;
+  border: var(--rbt-stroke-width-1, 1px) solid var(--rbt-stroke-color-01, #CECECE);
+  // border-top-right-radius: 4px;
+  // border-top-left-radius: 4px;
+  border-radius: 4px;
+}
+body table tbody tr:nth-child(even) {
+  background: none !important;
+}
+
+.mdc-text-field--filled {
+    border-bottom-right-radius: 4px !important;
+    border-bottom-left-radius: 4px !important;
+}
+
+.mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}
+
+.mat-mdc-raised-button.mat-primary {
+  border-radius: 4px !important;
+}
+
+.mdc-button.mat-primary{
+  background: var(--rbt-app-primary, #1448ab) !important;
+  color: white !important;
+
+}
+.mat-mdc-card{
+  border-radius: 4px !important;
+}
+.mat-datepicker-toggle{
+    color: #1448ab !important;
+}
+
+
+.mat-mdc-text-field-wrapper {
+  height: 35px !important;
+}
+
+
+
+// ::ng-deep mat-select .mat-mdc-select-arrow-wrapper {
+//     transform: none;
+// }
+
+.mdc-text-field--outlined .mdc-floating-label--float-above {
+  padding-top: 18px;
+}
+
+.mat-mdc-select-arrow {
+  margin-bottom: 0.6rem;
+}
+
+
+.mdc-notched-outline__notch {
+
+ border-left: none !important;
+}
+
+:host ::ng-deep .mdc-data-table__header-cell, :host ::ng-deep .mdc-data-table__cell {
+  padding: 10px 16px !important;
+}

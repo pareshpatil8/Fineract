@@ -1,0 +1,122 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+.container {
+  max-width: 37rem;
+  margin: 0 auto;
+  padding: 1rem;
+
+  mat-card {
+    margin-bottom: 1rem;
+    padding: 1.5rem;
+    box-shadow: var(--md-sys-elevation-1);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-medium);
+    background-color: var(--md-sys-color-surface-container-lowest);
+    transition:
+      background-color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard),
+      border-color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+  }
+
+  .layout-row-wrap {
+    display: grid;
+    grid-template-columns: 50% 50%;
+    gap: 1rem;
+
+    .flex-50 {
+      padding: 0.5rem;
+
+      &.mat-body-strong {
+        color: var(--md-sys-color-on-surface-variant);
+        font-weight: 600;
+      }
+    }
+  }
+
+  .content {
+    div {
+      margin: 1rem 0;
+      overflow-wrap: break-word;
+
+      span {
+        display: block;
+        padding: 0.25rem 0;
+        color: var(--md-sys-color-on-surface);
+      }
+    }
+  }
+
+  .content-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .content-row {
+      display: flex;
+      flex-direction: row;
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+      padding-bottom: 0.5rem;
+
+      .label {
+        flex: 0 0 40%;
+        font-weight: 600;
+        color: var(--md-sys-color-on-surface-variant);
+        padding: 0.5rem 1rem 0.5rem 0;
+      }
+
+      .value {
+        flex: 0 0 60%;
+        padding: 0.5rem 0;
+        color: var(--md-sys-color-on-surface);
+
+        span {
+          display: block;
+          padding: 0.25rem 0;
+        }
+      }
+    }
+  }
+
+  .back-button-container {
+    margin-top: 2rem;
+  }
+
+  .self-service-indicator {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    margin-right: 0.5rem;
+    vertical-align: middle;
+    box-sizing: border-box;
+  }
+
+  .self-service-true {
+    background-color: var(--md-sys-color-status-active);
+    border: 1px solid color-mix(in srgb, var(--md-sys-color-status-active) 85%, black);
+  }
+
+  .self-service-false {
+    background-color: var(--md-sys-color-error);
+    border: 1px solid color-mix(in srgb, var(--md-sys-color-error) 70%, black);
+  }
+
+  .self-service-container {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  button {
+    transition: all var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}

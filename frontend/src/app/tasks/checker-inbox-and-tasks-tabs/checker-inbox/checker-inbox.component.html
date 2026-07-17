@@ -1,0 +1,109 @@
+<div class="tab-container mat-typography">
+  <div class="search-row">
+    <mat-form-field class="search-field" appearance="outline">
+      <mat-label>{{ 'labels.text.Search by user' | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="Placeholder"
+        (keyup)="applyFilter($event.target.value)"
+      />
+      <mat-hint>Hint</mat-hint>
+    </mat-form-field>
+
+    <div class="buttonAlign">
+      <button
+      mat-icon-button
+      (click)="toggleAdvancedSearch()"
+      class="icon-button"
+      [attr.aria-label]="
+        showAdvancedSearch
+          ? ('labels.buttons.Hide advanced search' | translate)
+          : ('labels.buttons.Show advanced search' | translate)
+      "
+      [attr.aria-expanded]="showAdvancedSearch"
+    >
+      <mat-icon>{{ showAdvancedSearch ? 'arrow_drop_up' : 'arrow_drop_down' }}</mat-icon>
+    </button>
+
+    <button mat-raised-button class="mat-success tasks-action-btn approveBtn" (click)="approveChecker()">
+      <fa-icon icon="check" class="m-r-10"></fa-icon>{{ 'labels.buttons.Approve' | translate }}
+    </button>
+    <button mat-raised-button color="warn" (click)="deleteChecker()" class="action-button">
+      <fa-icon icon="trash" class="m-r-10"></fa-icon>{{ 'labels.buttons.Delete' | translate }}
+    </button>
+    <button mat-raised-button class="mat-reject tasks-action-btn rejectBtn" (click)="rejectChecker()">
+      <fa-icon icon="times" class="m-r-10"></fa-icon>{{ 'labels.buttons.Reject' | translate }}
+    </button>
+    </div>
+  </div>
+
+  @if (showAdvancedSearch) {
+    <form [formGroup]="makerCheckerSearchForm">
+      <div class="advanced-search-container">
+        <mat-form-field class="search-field" appearance="outline" (click)="makerDateTimeFromPicker.open()">
+          <mat-label>{{ 'labels.inputs.From date' | translate }}</mat-label>
+          <input
+            matInput
+            [min]="minDate"
+            [max]="maxDate"
+            [matDatepicker]="makerDateTimeFromPicker"
+            formControlName="makerDateTimeFrom"
+          />
+          <mat-datepicker-toggle matSuffix [for]="makerDateTimeFromPicker"></mat-datepicker-toggle>
+          <mat-datepicker #makerDateTimeFromPicker></mat-datepicker>
+          <mat-hint>Hint</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field class="search-field" appearance="outline" (click)="makerDateTimetoPicker.open()">
+          <mat-label>{{ 'labels.inputs.To date' | translate }}</mat-label>
+          <input
+            matInput
+            [min]="minDate"
+            [max]="maxDate"
+            [matDatepicker]="makerDateTimetoPicker"
+            formControlName="makerDateTimeto"
+          />
+          <mat-datepicker-toggle matSuffix [for]="makerDateTimetoPicker"></mat-datepicker-toggle>
+          <mat-datepicker #makerDateTimetoPicker></mat-datepicker>
+          <mat-hint>Hint</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field class="search-field" appearance="outline">
+          <mat-label>{{ 'labels.inputs.Select action' | translate }}</mat-label>
+          <mat-select formControlName="actionName">
+            @for (action of makerCheckerTemplate.actionNames; track action) {
+              <mat-option [value]="action">
+                {{ action }}
+              </mat-option>
+            }
+          </mat-select>
+          <mat-hint>Hint</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field class="search-field" appearance="outline">
+          <mat-label>{{ 'labels.inputs.Select entity' | translate }}</mat-label>
+          <mat-select formControlName="entityName">
+            @for (entity of makerCheckerTemplate.entityNames; track entity) {
+              <mat-option [value]="entity">
+                {{ entity }}
+              </mat-option>
+            }
+          </mat-select>
+          <mat-hint>Hint</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field class="search-field" appearance="outline">
+          <mat-label>{{ 'labels.inputs.Resource id' | translate }}</mat-label>
+          <input matInput formControlName="resourceId" placeholder="Placeholder" />
+          <mat-hint>Hint</mat-hint>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" id="search-button" type="button" (click)="search()">
+          <fa-icon icon="search" class="m-r-10"></fa-icon>{{ 'labels.buttons.Advanced Search' | translate }}
+        </button>
+      </div>
+    </form>
+  }
+
+
+</div>

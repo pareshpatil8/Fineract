@@ -1,0 +1,67 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+@use 'assets/styles/helper';
+
+table {
+  width: 100%;
+  margin: 2% 0%;
+}
+
+.table-row {
+  font-size: small;
+}
+
+.container {
+  padding-bottom: 2%;
+  width: 98%;
+}
+
+.check {
+  padding-left: 15px;
+}
+
+.amount-changed {
+  color: var(--md-sys-color-primary);
+}
+
+.additional {
+  color: var(--md-sys-color-primary);
+}
+
+.downpayment {
+  color: var(--md-sys-color-status-transfer);
+}
+
+.paid {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.current {
+  color: var(--md-sys-color-status-active);
+}
+
+.overdued {
+  color: var(--md-sys-color-status-matured);
+}
+
+#repaymentSchedule,
+#repaymentScheduleEdit {
+  width: 100%;
+}
+
+.mat-header-cell {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-medium-size);
+  font-weight: 500;
+}
+
+div.container {
+  overflow: auto;
+  max-width: 100%;
+}
