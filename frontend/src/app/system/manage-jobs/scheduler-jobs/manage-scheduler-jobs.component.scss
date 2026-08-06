@@ -1,0 +1,63 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+.container {
+  min-width: 84rem;
+  width: 84rem;
+}
+
+table {
+  width: 100%;
+
+  .select-row:hover {
+    cursor: pointer;
+  }
+}
+
+.success {
+  color: var(--md-sys-color-status-active);
+}
+
+.fail {
+  color: var(--md-sys-color-error);
+}
+
+.currently-running {
+  color: var(--md-sys-color-status-active);
+}
+
+.not-currently-running {
+  color: var(--md-sys-color-error);
+}
+
+.errorlog {
+  color: var(--md-sys-color-status-pending);
+}
+
+.job-error {
+  background-color: var(--md-sys-color-surface-container);
+}
+
+.suspend {
+  background: var(--md-sys-color-status-active);
+  color: var(--md-sys-color-surface-container-lowest);
+}
+
+.activate {
+  background: var(--md-sys-color-error);
+  color: var(--md-sys-color-surface-container-lowest);
+}
+
+.space-top {
+  margin-top: 30px;
+}
+
+.cdk-column-displayName,
+.mat-column-displayName {
+  flex: 0 0 5px !important;
+}

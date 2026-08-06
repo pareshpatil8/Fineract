@@ -1,0 +1,109 @@
+2026-05-29 11:31:45,951 INFO o.a.j.u.JMeterUtils: Setting Locale to en_EN
+2026-05-29 11:31:45,967 INFO o.a.j.JMeter: Loading user properties from: D:\rohan.pawar\mifos\New folder\apache-jmeter-5.6.3\apache-jmeter-5.6.3\bin\user.properties
+2026-05-29 11:31:45,968 INFO o.a.j.JMeter: Loading system properties from: D:\rohan.pawar\mifos\New folder\apache-jmeter-5.6.3\apache-jmeter-5.6.3\bin\system.properties
+2026-05-29 11:31:45,968 INFO o.a.j.JMeter: Setting JMeter property: host=localhost
+2026-05-29 11:31:45,968 INFO o.a.j.JMeter: Setting JMeter property: port=8443
+2026-05-29 11:31:45,968 INFO o.a.j.JMeter: Setting JMeter property: protocol=https
+2026-05-29 11:31:45,968 INFO o.a.j.JMeter: Setting JMeter property: tenantId=default
+2026-05-29 11:31:46,014 INFO o.a.j.JMeter: Setting JMeter property: threadCount=5
+2026-05-29 11:31:46,014 INFO o.a.j.JMeter: Setting JMeter property: rampUpPeriod=300
+2026-05-29 11:31:46,014 INFO o.a.j.JMeter: Setting JMeter property: testDuration=120
+2026-05-29 11:31:46,014 INFO o.a.j.JMeter: Setting JMeter property: targetThroughput=42000
+2026-05-29 11:31:46,014 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.output_format=csv
+2026-05-29 11:31:46,014 INFO o.a.j.JMeter: Setting JMeter property: jmeter.save.saveservice.response_data.on_error=true
+2026-05-29 11:31:46,014 INFO o.a.j.JMeter: Setting JMeter property: jmeter.reportgenerator.overall_granularity=1000
+2026-05-29 11:31:46,018 INFO o.a.j.JMeter: Copyright (c) 1998-2024 The Apache Software Foundation
+2026-05-29 11:31:46,018 INFO o.a.j.JMeter: Version 5.6.3
+2026-05-29 11:31:46,018 INFO o.a.j.JMeter: java.version=21.0.11
+2026-05-29 11:31:46,018 INFO o.a.j.JMeter: java.vm.name=Java HotSpot(TM) 64-Bit Server VM
+2026-05-29 11:31:46,018 INFO o.a.j.JMeter: os.name=Windows 11
+2026-05-29 11:31:46,018 INFO o.a.j.JMeter: os.arch=amd64
+2026-05-29 11:31:46,018 INFO o.a.j.JMeter: os.version=10.0
+2026-05-29 11:31:46,018 INFO o.a.j.JMeter: file.encoding=UTF-8
+2026-05-29 11:31:46,018 INFO o.a.j.JMeter: java.awt.headless=true
+2026-05-29 11:31:46,018 INFO o.a.j.JMeter: Max memory     =8589934592
+2026-05-29 11:31:46,018 INFO o.a.j.JMeter: Available Processors =12
+2026-05-29 11:31:46,024 INFO o.a.j.JMeter: Default Locale=English (EN)
+2026-05-29 11:31:46,024 INFO o.a.j.JMeter: JMeter  Locale=English (EN)
+2026-05-29 11:31:46,024 INFO o.a.j.JMeter: JMeterHome=D:\rohan.pawar\mifos\New folder\apache-jmeter-5.6.3\apache-jmeter-5.6.3
+2026-05-29 11:31:46,024 INFO o.a.j.JMeter: user.dir  =D:\rohan.pawar\mifos\apache-fineract-bin-1.14.0\apache-fineract-bin-1.14.0\performance-testing-scripts\workflow-load-test
+2026-05-29 11:31:46,024 INFO o.a.j.JMeter: PWD       =D:\rohan.pawar\mifos\apache-fineract-bin-1.14.0\apache-fineract-bin-1.14.0\performance-testing-scripts\workflow-load-test
+2026-05-29 11:31:46,025 INFO o.a.j.JMeter: IP: 192.168.61.60 Name: ReBIT-DST-AIL01 FullName: ReBIT-DST-AIL01.ailabs.local
+2026-05-29 11:31:46,034 INFO o.a.j.JMeter: Setting property 'jmeter.reportgenerator.outputdir' to:'D:\rohan.pawar\mifos\apache-fineract-bin-1.14.0\apache-fineract-bin-1.14.0\performance-testing-scripts\workflow-load-test\results\workflow_report_20260529_113144'
+2026-05-29 11:31:46,036 INFO o.a.j.s.FileServer: Default base='D:\rohan.pawar\mifos\apache-fineract-bin-1.14.0\apache-fineract-bin-1.14.0\performance-testing-scripts\workflow-load-test'
+2026-05-29 11:31:46,037 INFO o.a.j.s.FileServer: Set new base='D:\rohan.pawar\mifos\apache-fineract-bin-1.14.0\apache-fineract-bin-1.14.0\performance-testing-scripts\workflow-load-test'
+2026-05-29 11:31:46,170 INFO o.a.j.s.SaveService: Testplan (JMX) version: 2.2. Testlog (JTL) version: 2.2
+2026-05-29 11:31:46,194 INFO o.a.j.s.SaveService: Using SaveService properties version 5.0
+2026-05-29 11:31:46,197 INFO o.a.j.s.SaveService: Using SaveService properties file encoding UTF-8
+2026-05-29 11:31:46,199 INFO o.a.j.s.SaveService: Loading file: fineract-workflow-5000-users.jmx
+2026-05-29 11:31:46,230 INFO o.a.j.p.h.c.CookieManager: Settings: Delete null: true Check: true Allow variable: true Save: false Prefix: COOKIE_
+2026-05-29 11:31:46,267 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/html is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-05-29 11:31:46,267 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xhtml+xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-05-29 11:31:46,267 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for application/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-05-29 11:31:46,267 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/xml is org.apache.jmeter.protocol.http.parser.LagartoBasedHtmlParser
+2026-05-29 11:31:46,268 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/vnd.wap.wml is org.apache.jmeter.protocol.http.parser.RegexpHTMLParser
+2026-05-29 11:31:46,268 INFO o.a.j.p.h.s.HTTPSamplerBase: Parser for text/css is org.apache.jmeter.protocol.http.parser.CssParser
+2026-05-29 11:31:46,291 INFO o.a.j.s.SampleResult: Note: Sample TimeStamps are START times
+2026-05-29 11:31:46,291 INFO o.a.j.s.SampleResult: sampleresult.default.encoding is set to UTF-8
+2026-05-29 11:31:46,291 INFO o.a.j.s.SampleResult: sampleresult.useNanoTime=true
+2026-05-29 11:31:46,291 INFO o.a.j.s.SampleResult: sampleresult.nanoThreadSleep=5000
+2026-05-29 11:31:46,300 INFO o.a.j.JMeter: Creating summariser <summary>
+2026-05-29 11:31:46,302 INFO o.a.j.r.d.ReportGenerator: ReportGenerator will use for Parsing the separator: ','
+2026-05-29 11:31:46,303 INFO o.a.j.r.d.ReportGenerator: Will generate report at end of test from  results file: results/workflow_20260529_113144.jtl
+2026-05-29 11:31:46,303 INFO o.a.j.r.d.ReportGenerator: Reading report generator properties from: D:\rohan.pawar\mifos\New folder\apache-jmeter-5.6.3\apache-jmeter-5.6.3\bin\reportgenerator.properties
+2026-05-29 11:31:46,324 INFO o.a.j.r.d.ReportGenerator: Merging with JMeter properties
+2026-05-29 11:31:46,327 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.temp_dir' not found, using default value 'temp' instead.
+2026-05-29 11:31:46,329 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.apdex_per_transaction' not found, using default value 'null' instead.
+2026-05-29 11:31:46,329 INFO o.a.j.r.c.ReportGeneratorConfiguration: apdex_per_transaction is empty, not APDEX per transaction customization
+2026-05-29 11:31:46,329 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.sample_filter' not found, using default value 'null' instead.
+2026-05-29 11:31:46,329 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.report_title' not found, using default value 'null' instead.
+2026-05-29 11:31:46,329 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.start_date' not found, using default value 'null' instead.
+2026-05-29 11:31:46,329 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.end_date' not found, using default value 'null' instead.
+2026-05-29 11:31:46,329 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.date_format' not found, using default value 'null' instead.
+2026-05-29 11:31:46,330 INFO o.a.j.r.c.ReportGeneratorConfiguration: Will use date range start date: null, end date: null
+2026-05-29 11:31:46,333 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.totalTPS.exclude_controllers' not found, using default value 'false' instead.
+2026-05-29 11:31:46,334 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.activeThreadsOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-05-29 11:31:46,334 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.timeVsThreads.exclude_controllers' not found, using default value 'false' instead.
+2026-05-29 11:31:46,334 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimeDistribution.exclude_controllers' not found, using default value 'false' instead.
+2026-05-29 11:31:46,334 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.transactionsPerSecond.exclude_controllers' not found, using default value 'false' instead.
+2026-05-29 11:31:46,334 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentiles.exclude_controllers' not found, using default value 'false' instead.
+2026-05-29 11:31:46,334 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimePercentilesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-05-29 11:31:46,334 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.responseTimesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-05-29 11:31:46,334 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.connectTimeOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-05-29 11:31:46,334 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.graph.latenciesOverTime.exclude_controllers' not found, using default value 'false' instead.
+2026-05-29 11:31:46,335 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.filters_only_sample_series' not found, using default value 'true' instead.
+2026-05-29 11:31:46,335 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.series_filter' not found, using default value '' instead.
+2026-05-29 11:31:46,335 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.json.show_controllers_only' not found, using default value 'false' instead.
+2026-05-29 11:31:46,335 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.filters_only_sample_series' not found, using default value 'true' instead.
+2026-05-29 11:31:46,335 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.series_filter' not found, using default value '' instead.
+2026-05-29 11:31:46,335 INFO o.a.j.r.c.ReportGeneratorConfiguration: Property 'jmeter.reportgenerator.exporter.html.show_controllers_only' not found, using default value 'false' instead.
+2026-05-29 11:31:46,369 INFO o.a.j.e.StandardJMeterEngine: Running the test!
+2026-05-29 11:31:46,369 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-05-29 11:31:46,369 INFO o.a.j.s.SampleEvent: List of sample_variables: []
+2026-05-29 11:31:46,380 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must contain the string: '.functions.'
+2026-05-29 11:31:46,380 INFO o.a.j.e.u.CompoundVariable: Note: Function class names must not contain the string: '.gui.'
+2026-05-29 11:31:46,732 INFO o.a.j.JMeter: Running test (1780034506732)
+2026-05-29 11:31:46,773 INFO o.a.j.e.StandardJMeterEngine: Starting ThreadGroup: 1 : Banking Workflow - Full Lifecycle
+2026-05-29 11:31:46,773 INFO o.a.j.e.StandardJMeterEngine: Starting 5 threads for group Banking Workflow - Full Lifecycle.
+2026-05-29 11:31:46,773 INFO o.a.j.e.StandardJMeterEngine: Thread will start next loop on error
+2026-05-29 11:31:46,773 INFO o.a.j.t.ThreadGroup: Starting thread group... number=1 threads=5 ramp-up=300 delayedStart=false
+2026-05-29 11:31:46,783 INFO o.a.j.t.ThreadGroup: Started thread group number 1
+2026-05-29 11:31:46,783 INFO o.a.j.e.StandardJMeterEngine: All thread groups have been started
+2026-05-29 11:31:46,786 INFO o.a.j.t.JMeterThread: Thread started: Banking Workflow - Full Lifecycle 1-1
+2026-05-29 11:31:46,788 INFO o.a.j.s.FileServer: Stored: testdata/savings_ids.csv
+2026-05-29 11:31:46,830 INFO o.a.j.s.FileServer: Stored: testdata/product_ids.csv
+2026-05-29 11:31:49,551 INFO o.a.j.p.h.s.HTTPHCAbstractImpl: Local host = ReBIT-DST-AIL01
+2026-05-29 11:31:49,555 INFO o.a.j.p.h.s.HTTPHC4Impl: HTTP request retry count = 0
+2026-05-29 11:31:49,616 INFO o.a.j.p.h.s.h.LazyLayeredConnectionSocketFactory: Setting up HTTPS TrustAll Socket Factory
+2026-05-29 11:31:49,619 INFO o.a.j.u.JsseSSLManager: Using default SSL protocol: TLS
+2026-05-29 11:31:49,619 INFO o.a.j.u.JsseSSLManager: SSL session context: per-thread
+2026-05-29 11:31:49,664 INFO o.a.j.u.SSLManager: JmeterKeyStore Location:  type JKS
+2026-05-29 11:31:49,666 INFO o.a.j.u.SSLManager: KeyStore created OK
+2026-05-29 11:31:49,666 WARN o.a.j.u.SSLManager: Keystore file not found, loading empty keystore
+2026-05-29 11:32:46,782 INFO o.a.j.t.JMeterThread: Thread started: Banking Workflow - Full Lifecycle 1-2
+2026-05-29 11:33:44,727 INFO o.a.j.t.JMeterThread: Thread finished: Banking Workflow - Full Lifecycle 1-1
+2026-05-29 11:33:44,837 INFO o.a.j.t.JMeterThread: Thread finished: Banking Workflow - Full Lifecycle 1-2
+2026-05-29 11:33:46,781 INFO o.a.j.t.JMeterThread: Thread started: Banking Workflow - Full Lifecycle 1-3
+2026-05-29 11:33:46,786 INFO o.a.j.t.JMeterThread: Stopping because end time detected by thread: Banking Workflow - Full Lifecycle 1-3
+2026-05-29 11:33:46,786 INFO o.a.j.t.JMeterThread: Thread finished: Banking Workflow - Full Lifecycle 1-3
+2026-05-29 11:33:51,356 INFO o.a.j.r.ResultCollector: Shutdown hook started

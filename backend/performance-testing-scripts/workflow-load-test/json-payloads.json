@@ -1,0 +1,111 @@
+{
+  "_comment": "Apache Fineract Performance Test - JSON Request Payloads for Critical Write Endpoints",
+
+  "create_client": {
+    "endpoint": "POST /fineract-provider/api/v1/clients",
+    "description": "Creates a new client with unique external ID and UUID-based name to avoid collisions",
+    "payload": {
+      "officeId": 1,
+      "firstname": "Perf_${__UUID()}",
+      "lastname": "LoadTest_${__threadNum}",
+      "externalId": "EXT_${__UUID()}",
+      "dateFormat": "dd MMMM yyyy",
+      "locale": "en",
+      "active": true,
+      "activationDate": "27 May 2026",
+      "submittedOnDate": "27 May 2026",
+      "savingsProductId": 1,
+      "mobileNo": "${__Random(1000000000,9999999999,)}",
+      "address": [
+        {
+          "addressTypeId": 1,
+          "isActive": true,
+          "street": "Performance Test Street ${__threadNum}",
+          "city": "TestCity",
+          "stateProvinceId": 1,
+          "countryId": 1
+        }
+      ]
+    }
+  },
+
+  "submit_loan_application": {
+    "endpoint": "POST /fineract-provider/api/v1/loans",
+    "description": "Submits a loan application for an existing client with randomized principal amount",
+    "payload": {
+      "clientId": "${clientId}",
+      "productId": "${loanProductId}",
+      "principal": "${__Random(5000,50000,)}",
+      "loanTermFrequency": 12,
+      "loanTermFrequencyType": 2,
+      "loanType": "individual",
+      "numberOfRepayments": 12,
+      "repaymentEvery": 1,
+      "repaymentFrequencyType": 2,
+      "interestRatePerPeriod": 12,
+      "amortizationType": 1,
+      "interestType": 0,
+      "interestCalculationPeriodType": 1,
+      "transactionProcessingStrategyId": 1,
+      "expectedDisbursementDate": "27 May 2026",
+      "submittedOnDate": "27 May 2026",
+      "dateFormat": "dd MMMM yyyy",
+      "locale": "en",
+      "externalId": "LOAN_${__UUID()}",
+      "charges": [],
+      "collateral": []
+    }
+  },
+
+  "savings_deposit": {
+    "endpoint": "POST /fineract-provider/api/v1/savingsaccounts/${savingsId}/transactions?command=deposit",
+    "description": "Performs a deposit transaction on an existing active savings account",
+    "payload": {
+      "locale": "en",
+      "dateFormat": "dd MMMM yyyy",
+      "transactionDate": "27 May 2026",
+      "transactionAmount": "${__Random(100,10000,)}",
+      "paymentTypeId": 1,
+      "accountNumber": "",
+      "receiptNumber": "RCP_${__UUID()}",
+      "routingCode": "",
+      "checkNumber": "",
+      "bankNumber": ""
+    }
+  },
+
+  "savings_withdrawal": {
+    "endpoint": "POST /fineract-provider/api/v1/savingsaccounts/${savingsId}/transactions?command=withdrawal",
+    "description": "Performs a withdrawal transaction (optional - extend test coverage)",
+    "payload": {
+      "locale": "en",
+      "dateFormat": "dd MMMM yyyy",
+      "transactionDate": "27 May 2026",
+      "transactionAmount": "${__Random(50,5000,)}",
+      "paymentTypeId": 1,
+      "accountNumber": "",
+      "receiptNumber": "WDR_${__UUID()}",
+      "routingCode": "",
+      "checkNumber": "",
+      "bankNumber": ""
+    }
+  },
+
+  "loan_repayment": {
+    "endpoint": "POST /fineract-provider/api/v1/loans/${loanId}/transactions?command=repayment",
+    "description": "Makes a loan repayment (optional - extend test coverage)",
+    "payload": {
+      "dateFormat": "dd MMMM yyyy",
+      "locale": "en",
+      "transactionDate": "27 May 2026",
+      "transactionAmount": "${__Random(500,5000,)}",
+      "paymentTypeId": 1,
+      "note": "Perf test repayment",
+      "accountNumber": "",
+      "receiptNumber": "REP_${__UUID()}",
+      "routingCode": "",
+      "checkNumber": "",
+      "bankNumber": ""
+    }
+  }
+}

@@ -1,0 +1,191 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+.tab-container {
+  padding: 1%;
+  margin: 1%;
+
+  ::ng-deep mat-form-field {
+    width: 280px;
+    min-width: 280px;
+    max-width: 280px;
+
+    .mat-mdc-form-field-subscript-wrapper {
+      height: 0;
+      min-height: 0;
+    }
+
+    .mat-mdc-text-field-wrapper {
+      margin-bottom: 0;
+      width: 100%;
+    }
+
+    .mat-mdc-form-field-flex {
+      width: 100%;
+    }
+
+    .mat-mdc-form-field-infix {
+      padding-top: 8px;
+      // padding-bottom: 8px;
+      min-height: 40px;
+    }
+
+    input {
+      // height: 48px;
+      width: 100%;
+    }
+  }
+
+  ::ng-deep .mat-mdc-select {
+    width: 100%;
+    padding-top: 3px;
+  }
+
+  ::ng-deep .mat-mdc-select-trigger {
+    width: 100%;
+    // height: 48px;
+    display: flex;
+    align-items: center;
+  }
+
+  button.mat-mdc-raised-button {
+    height: 35px;
+    line-height: 48px;
+    padding: 0 16px;
+    min-height: 35px;
+  }
+
+  button.mat-mdc-icon-button {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    background: var(--md-sys-color-surface-container-highest);
+    color: var(--md-sys-color-on-surface);
+    border-radius: var(--md-sys-shape-corner-small);
+    box-shadow: var(--md-sys-elevation-1);
+  }
+
+  .mat-mdc-raised-button.mat-success {
+    color: var(--md-sys-color-surface-container-lowest);
+    background-color: var(--md-sys-color-status-active);
+    box-shadow: var(--md-sys-elevation-1);
+    margin-top: 0.1rem;
+  }
+
+  .mat-mdc-raised-button.mat-reject{
+    background: var(--md-sys-color-error);
+    color: var(--md-sys-color-surface-container-lowest);
+    box-shadow: var(--md-sys-elevation-1);
+    margin-top: 0.1rem;
+  }
+
+  .tasks-action-btn {
+    margin: 0;
+  }
+
+  button.mat-mdc-raised-button.action-button {
+    box-shadow: var(--md-sys-elevation-1);
+    border-radius: 4px;
+    margin-top: 0.1rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition:
+      background var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard),
+      color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+  }
+
+  .search-row {
+    display: flex;
+    align-items: normal;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .buttonAlign {
+    display: flex;
+    align-items: normal;
+    gap: 16px;
+  }
+
+  .search-field {
+    width: 280px;
+    min-width: 280px;
+    max-width: 280px;
+    margin: 0;
+    flex: 0 0 280px;
+  }
+
+  .advanced-search-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+
+  #search-button {
+    height: 2rem;
+  }
+
+  .icon-button {
+    margin: 0;
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+    border: none;
+    height: 2.3rem;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .action-button {
+    margin: 0;
+  }
+
+  .view-details {
+    cursor: pointer;
+  }
+
+  table {
+    tr.select-row:hover {
+      cursor: pointer;
+    }
+  }
+}
+
+.alert {
+  background-color: var(--md-sys-color-primary-container);
+  padding: 6px 16px;
+  font-size: var(--md-sys-typescale-body-medium-size);
+  font-weight: 400;
+  line-height: 1.43;
+  border-radius: 4px;
+  letter-spacing: normal;
+  // margin: 10px;
+
+  .message {
+    padding: 8px 0;
+    font-size: 16px;
+  }
+
+  .alert-check {
+    color: var(--md-sys-color-primary);
+    margin-right: 2px;
+    font-size: 1rem;
+  }
+}
+
+@import '../../../../assets/theme/component/datepicker.scss';
+
+// ::ng-deep .mat-mdc-select-arrow {
+//   margin-top: 12px !important;
+// }
+
+:host ::ng-deep .mdc-notched-outline {
+  height: 35px !important;
+}
+

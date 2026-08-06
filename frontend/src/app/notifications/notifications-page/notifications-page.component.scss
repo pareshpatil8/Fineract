@@ -1,0 +1,23 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+.select-row {
+  cursor: pointer;
+}
+
+::ng-deep .mat-mdc-form-field .mat-mdc-form-field-flex .mat-mdc-form-field-infix {
+  padding-top: 8px !important;
+}
+
+::ng-deep .mat-mdc-paginator-outer-container {
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+::ng-deep .mat-mdc-table {
+  border-radius: 0px;
+}

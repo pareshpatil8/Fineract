@@ -1,0 +1,345 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+@use '@angular/material' as mat;
+@use 'sass:map';
+
+@mixin account-view-component-dark-theme($theme) {
+  mifosx-view-bulk-import {
+    .cover {
+      background-color: var(--md-sys-color-surface-container);
+      margin-top: 1%;
+    }
+  }
+
+  mifosx-clients {
+    .status {
+      color: var(--md-sys-color-on-surface);
+    }
+  }
+
+  mifosx-clients-view,
+  mifosx-centers-view,
+  mifosx-fixed-deposit-account-view,
+  mifosx-loans-view,
+  mifosx-shares-account-view,
+  mifosx-recurring-deposits-account-view,
+  mifosx-savings-account-view {
+    .account-card {
+      margin: 0 auto;
+      max-width: 90rem;
+      width: 90%;
+      padding: 0;
+
+      i,
+      img:hover {
+        cursor: pointer;
+      }
+
+      .header {
+        background-color: var(--md-sys-color-primary);
+        padding: 1%;
+      }
+
+      .header-title-group {
+        .account-card-title {
+          color: var(--md-sys-color-on-primary);
+          width: 90%;
+        }
+
+        p {
+          color: var(--md-sys-color-on-primary);
+        }
+
+        .account-overview {
+          border: none;
+          max-width: 240px;
+          font-size: var(--md-sys-typescale-body-medium-size);
+
+          tr:nth-child(even) {
+            background-color: transparent !important;
+          }
+        }
+      }
+
+      .profile-image-container {
+        margin: 1%;
+
+        .profile-image {
+          object-fit: cover;
+          border-radius: var(--md-sys-shape-corner-large);
+        }
+
+        .signature {
+          background-color: var(--md-sys-color-primary);
+        }
+      }
+
+      .account-actions {
+        align-self: flex-end;
+        margin: 0 1%;
+
+        i {
+          margin-bottom: 2px;
+          margin-right: 4px;
+        }
+      }
+
+      .navigation-tabs {
+        background-color: var(--md-sys-color-surface-container);
+        color: var(--md-sys-color-on-surface);
+        overflow: auto;
+      }
+
+      .content {
+        .savings-account-tables {
+          padding: 1%;
+          margin: 1%;
+
+          .table-headers {
+            margin: 0;
+            padding: 6px;
+          }
+
+          td {
+            padding: 3px;
+          }
+        }
+      }
+    }
+  }
+
+  fa-icon,
+  mat-icon,
+  mat-checkbox {
+    color: inherit;
+  }
+}
+
+body.dark-theme {
+  table {
+    tbody {
+      tr:nth-child(even) {
+        background-color: var(--md-sys-color-surface-container) !important;
+      }
+    }
+  }
+}
+
+.dark-theme {
+  .sticky {
+    background-color: var(--md-sys-color-surface-container) !important;
+  }
+
+  mifosx-popover,
+  .mat-menu-content,
+  .mat-dialog-container {
+    background-color: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  .mat-calendar,
+  .mat-calendar-body-cell,
+  .mat-calendar-body-label,
+  .mat-calendar-table,
+  .mat-list-item.active {
+    background-color: var(--md-sys-color-surface-container);
+    border: none;
+  }
+
+  .mat-tab-label-active {
+    border-bottom: var(--md-sys-color-outline-variant);
+  }
+
+  .img-button,
+  .app-user-photo,
+  .profile-image {
+    filter: invert(100%);
+  }
+
+  a:any-link {
+    color: var(--md-sys-color-primary) !important;
+  }
+
+  span.breadcrumb-link {
+    a {
+      color: var(--md-sys-color-primary) !important;
+    }
+  }
+
+  div.alert {
+    color: var(--md-sys-color-on-surface);
+  }
+
+  a.mat-tab-link,
+  a.tab-link {
+    color: var(--md-sys-color-on-surface) !important;
+  }
+
+  .cdk-drag-preview {
+    box-sizing: border-box;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    box-shadow: var(--md-sys-elevation-3);
+    display: table;
+    background-color: var(--md-sys-color-surface-container-highest);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  #footer {
+    color: var(--md-sys-color-on-surface);
+
+    .mat-checkbox {
+      color: var(--md-sys-color-on-surface) !important;
+    }
+
+    .versions {
+      color: var(--md-sys-color-on-surface) !important;
+    }
+
+    .business-date {
+      color: var(--md-sys-color-primary);
+    }
+  }
+
+  .copy-label {
+    color: var(--md-sys-color-on-surface-variant);
+
+    p {
+      color: var(--md-sys-color-on-surface) !important;
+    }
+  }
+
+  .external-asset-owner-status {
+    color: var(--md-sys-color-on-surface);
+  }
+
+  mifosx-home {
+    [src*='mifos_lg-logo.jpg'],
+    [src$='_home.png'] {
+      content: url('../assets/images/white-mifos.png');
+    }
+  }
+
+  .mat-mdc-row:hover,
+  tr.select-row:hover,
+  .select-row:hover {
+    background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, transparent) !important;
+  }
+
+  mifosx-entity-documents-tab {
+    .document-card {
+      background: var(--md-sys-color-surface-container);
+      border-color: var(--md-sys-color-outline-variant);
+      box-shadow: var(--md-sys-elevation-1);
+
+      &:hover {
+        box-shadow: var(--md-sys-elevation-3);
+      }
+    }
+
+    .thumb {
+      background: var(--md-sys-color-surface-container-lowest);
+    }
+
+    .preview-overlay {
+      background: color-mix(in srgb, var(--md-sys-color-surface-container) 95%, transparent);
+      color: var(--md-sys-color-primary);
+    }
+
+    .placeholder {
+      color: var(--md-sys-color-on-surface-variant);
+
+      fa-icon {
+        color: var(--md-sys-color-outline);
+      }
+    }
+
+    .card-body {
+      .title {
+        color: var(--md-sys-color-on-surface);
+      }
+
+      .meta {
+        color: var(--md-sys-color-on-surface-variant);
+      }
+
+      .description {
+        color: color-mix(in srgb, var(--md-sys-color-on-surface) 70%, transparent);
+      }
+    }
+
+    .empty-state {
+      background: var(--md-sys-color-surface-container);
+      border-color: var(--md-sys-color-outline-variant);
+      color: color-mix(in srgb, var(--md-sys-color-on-surface) 70%, transparent);
+
+      .muted {
+        color: var(--md-sys-color-outline);
+      }
+    }
+  }
+
+  mifosx-entity-notes-tab {
+    .tab-container {
+      h3 {
+        color: var(--md-sys-color-on-surface);
+      }
+    }
+
+    .note-card {
+      background-color: var(--md-sys-color-surface-container);
+      border-color: var(--md-sys-color-outline-variant);
+      box-shadow: var(--md-sys-elevation-1);
+
+      &:hover {
+        box-shadow: var(--md-sys-elevation-2);
+        border-color: var(--md-sys-color-outline);
+      }
+    }
+
+    .note-content {
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .note-footer {
+      border-top-color: var(--md-sys-color-outline-variant);
+    }
+
+    .note-meta {
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .created-by {
+      color: var(--md-sys-color-primary);
+    }
+
+    .created-date {
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    .empty-state {
+      background-color: var(--md-sys-color-surface-container);
+      color: color-mix(in srgb, var(--md-sys-color-on-surface) 70%, transparent);
+      border-color: var(--md-sys-color-outline-variant);
+    }
+  }
+
+  mifosx-configuration-wizard {
+    .config-wizard-content {
+      .description {
+        color: var(--md-sys-color-on-surface) !important;
+      }
+
+      .progress-section {
+        .progress-label {
+          color: var(--md-sys-color-on-surface) !important;
+        }
+      }
+    }
+  }
+}

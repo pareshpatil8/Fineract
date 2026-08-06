@@ -1,0 +1,87 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+:host {
+  display: block;
+}
+
+.form-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--md-sys-spacing-5);
+  margin-bottom: var(--md-sys-spacing-5);
+}
+
+.mat-elevation-z8 {
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-medium);
+  overflow: hidden;
+  box-shadow: var(--md-sys-elevation-1);
+}
+
+table {
+  width: 100%;
+
+  th {
+    font-weight: var(--md-sys-typescale-title-small-weight);
+    font-size: var(--md-sys-typescale-title-small-size);
+    letter-spacing: var(--md-sys-typescale-title-small-tracking);
+    color: var(--md-sys-color-on-surface-variant);
+    padding: var(--md-sys-spacing-3) var(--md-sys-spacing-4);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  td {
+    padding: var(--md-sys-spacing-3) var(--md-sys-spacing-4);
+    font-size: var(--md-sys-typescale-body-medium-size);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  tr {
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    transition: background-color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  .select-row:hover {
+    cursor: pointer;
+    background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 4%, transparent);
+  }
+}
+
+mat-paginator {
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.true {
+  color: var(--md-sys-color-status-active);
+}
+
+.false {
+  color: var(--md-sys-color-error);
+}
+
+.ispenalty {
+  color: var(--md-sys-color-status-active);
+}
+
+.nopenalty {
+  color: var(--md-sys-color-error);
+}
+
+@media (width <= 768px) {
+  .form-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--md-sys-spacing-4);
+  }
+}

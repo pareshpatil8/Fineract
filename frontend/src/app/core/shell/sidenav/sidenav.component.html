@@ -1,0 +1,505 @@
+<!--
+  Copyright since 2025 Mifos Initiative
+
+  This Source Code Form is subject to the terms of the Mozilla Public
+  License, v. 2.0. If a copy of the MPL was not distributed with this
+  file, You can obtain one at http://mozilla.org/MPL/2.0/.
+-->
+
+<div [ngClass]="{
+    'sidebar-full': !sidenavCollapsed,
+    'sidebar-compact': sidenavCollapsed
+  }">
+  <div class="navigation-panel layout-column">
+    <!-- TODO: Allow customization by organization -->
+    <!-- <div class="app-brand" [routerLink]="['/home']">
+      <img src="assets/images/MifosX_logo.png" alt="app-logo" class="app-logo" />
+      <span #logo class="app-logo-text text-muted">{{ 'APP_NAME' | translate }}</span>
+    </div> -->
+
+    <!-- <div class="app-user">
+      <div class="app-user-photo">
+        <img src="assets/images/user_placeholder.png" alt="app-user-photo" />
+      </div>
+      <span class="app-user-name mb-05"> {{ tenantIdentifier }} / {{ username }} </span>
+      <div #userPanel class="app-user-controls">
+        <button
+          class="xs-button"
+          mat-icon-button
+          matTooltip="{{ 'tooltips.Settings' | translate }}"
+          [routerLink]="['/settings']"
+        >
+          <fa-icon icon="cog"></fa-icon>
+        </button>
+        <button class="xs-button" mat-icon-button matTooltip="{{ 'tooltips.Sign Out' | translate }}" (click)="logout()">
+          <fa-icon icon="sign-out-alt"></fa-icon>
+        </button>
+      </div>
+    </div> -->
+
+    <div class="app-sidenav">
+      <!-- <div #frequentlyAccessed>
+        <div class="mt-1 mb-1 nav-item-sep">
+          <mat-divider></mat-divider>
+          <span class="text-muted icon-menu-title">{{ 'labels.menus.Frequently Accessed' | translate }}</span>
+        </div>
+      </div> -->
+      <!-- <div class="icon-menu">
+        @for (activity of mappedActivities; track activity) {
+          <div class="icon-menu-item">
+            <button
+              mat-raised-button
+              [matTooltipPosition]="tooltipPosition"
+              [matTooltip]="activity.toolTip"
+              [routerLink]="[activity.path]"
+            >
+              <fa-icon [icon]="activity.icon" size="lg"></fa-icon>
+            </button>
+          </div>
+        }
+      </div> -->
+      <!-- 
+      <div class="nav-item-sep">
+        <mat-divider></mat-divider>
+        <span class="text-muted">{{ 'labels.menus.Main Items' | translate }}</span>
+      </div> -->
+
+      <mat-nav-list>
+        <mat-list-item [routerLink]="['/dashboard']" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'tooltips.Dashboard' | translate }}" routerLinkActive="active-menu"
+          [routerLinkActiveOptions]="{ exact: false }">
+          <mat-icon matListIcon>
+            <fa-icon icon="tachometer-alt" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine #dashboard>{{ 'labels.menus.Dashboard' | translate }}</a>
+        </mat-list-item>
+        <mat-list-item [routerLink]="['/navigation']" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'tooltips.Navigation' | translate }}" routerLinkActive="active-menu"
+          [routerLinkActiveOptions]="{ exact: false }" *mifosxHasPermission="'READ_CLIENT'">
+          <mat-icon matListIcon>
+            <fa-icon icon="location-arrow" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine #navigation>{{ 'labels.menus.Navigation' | translate }}</a>
+        </mat-list-item>
+        <mat-list-item [routerLink]="['/checker-inbox-and-tasks/checker-inbox']" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'tooltips.Checker Inbox and Tasks' | translate }}" routerLinkActive="active-menu"
+          [routerLinkActiveOptions]="{ exact: false }"
+          *mifosxHasPermission="['ALL_FUNCTIONS_READ', 'READ_MAKERCHECKER', 'APPROVE_LOAN', 'APPROVE_LOAN_CHECKER']">
+          <mat-icon matListIcon>
+            <i class="fa fa-check"></i>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.Checker Inbox and Tasks' | translate }}</a>
+        </mat-list-item>
+        <mat-list-item [routerLink]="['/collections/collection-sheet']" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'labels.menus.Collection Sheet' | translate }}" routerLinkActive="active-menu"
+          [routerLinkActiveOptions]="{ exact: false }" *mifosxHasPermission="'READ_COLLECTIONSHEET'">
+          <mat-icon matListIcon>
+            <i class="fa fa-tasks"></i>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.Collection Sheet' | translate }}</a>
+        </mat-list-item>
+        <mat-list-item [routerLink]="['/collections/individual-collection-sheet']"
+          [matTooltipPosition]="tooltipPosition" matTooltip="{{ 'tooltips.Individual Collection Sheet' | translate }}"
+          routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: false }"
+          *mifosxHasPermission="'READ_COLLECTIONSHEET'">
+          <mat-icon matListIcon>
+            <i class="fa fa-tasks"></i>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.Individual Collection Sheet' | translate }}</a>
+        </mat-list-item>
+        <mat-list-item *ngIf="mifosRemittanceEnabled" [routerLink]="['/remittances/process']"
+          [matTooltipPosition]="tooltipPosition" matTooltip="{{ 'tooltips.Process Remittance' | translate }}"
+          routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: false }">
+          <mat-icon matListIcon>
+            <fa-icon icon="money-bill-wave" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.Remittances' | translate }}</a>
+        </mat-list-item>
+        <!-- <mat-list-item [routerLink]="['/notifications']" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'tooltips.Notifications' | translate }}" routerLinkActive="active-menu"
+          [routerLinkActiveOptions]="{ exact: false }" *mifosxHasPermission="'READ_NOTIFICATION'">
+          <mat-icon matListIcon>
+            <fa-icon icon="bell" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.Notifications' | translate }}</a>
+        </mat-list-item> -->
+      </mat-nav-list>
+
+      <!-- Institution Section -->
+      <div class="nav-item-sep" *mifosxHasPermission="['READ_CLIENT', 'READ_GROUP', 'READ_CENTER']">
+        <mat-divider></mat-divider>
+        <span class="text-muted">{{ 'labels.menus.Institution' | translate }}</span>
+      </div>
+      <mat-nav-list>
+        <mat-list-item [routerLink]="['/clients']" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'labels.menus.Clients' | translate }}" routerLinkActive="active-menu"
+          [routerLinkActiveOptions]="{ exact: false }" *mifosxHasPermission="'READ_CLIENT'">
+          <mat-icon matListIcon>
+            <fa-icon icon="user" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.Clients' | translate }}</a>
+        </mat-list-item>
+        <mat-list-item [routerLink]="['/groups']" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'labels.menus.Groups' | translate }}" routerLinkActive="active-menu"
+          [routerLinkActiveOptions]="{ exact: false }" *mifosxHasPermission="'READ_GROUP'">
+          <mat-icon matListIcon>
+            <fa-icon icon="users" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.Groups' | translate }}</a>
+        </mat-list-item>
+        <mat-list-item [routerLink]="['/centers']" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'labels.menus.Centers' | translate }}" routerLinkActive="active-menu"
+          [routerLinkActiveOptions]="{ exact: false }" *mifosxHasPermission="'READ_CENTER'">
+          <mat-icon matListIcon>
+            <fa-icon icon="building" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.Centers' | translate }}</a>
+        </mat-list-item>
+      </mat-nav-list>
+
+      <!-- Accounting Section -->
+      <div class="nav-item-sep" *mifosxHasPermission="['READ_JOURNALENTRY', 'READ_GLACCOUNT', 'READ_GLCLOSURE', 'READ_ACCOUNTINGRULE', 'READ_PROVISIONINGCRITERIA']">
+        <mat-divider></mat-divider>
+        <span class="text-muted">{{ 'labels.menus.Accounting' | translate }}</span>
+      </div>
+      <mat-nav-list>
+        <mat-list-item [routerLink]="['/accounting']" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'labels.menus.Accounting' | translate }}" routerLinkActive="active-menu"
+          [routerLinkActiveOptions]="{ exact: false }" *mifosxHasPermission="'READ_JOURNALENTRY'">
+          <mat-icon matListIcon>
+            <fa-icon icon="money-bill-alt" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.Accounting' | translate }}</a>
+        </mat-list-item>
+        <mat-list-item [routerLink]="['/accounting/journal-entries/frequent-postings']"
+          [matTooltipPosition]="tooltipPosition" matTooltip="{{ 'tooltips.Frequent Postings' | translate }}"
+          routerLinkActive="active-menu" [routerLinkActiveOptions]="{ exact: false }"
+          *mifosxHasPermission="'CREATE_JOURNALENTRY'">
+          <mat-icon matListIcon>
+            <fa-icon icon="sync" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine #frequentPostings>{{ 'labels.menus.Frequent Postings' | translate }}</a>
+        </mat-list-item>
+        <mat-list-item [routerLink]="['/accounting/journal-entries/create']" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'tooltips.Create Journal Entry' | translate }}" routerLinkActive="active-menu"
+          [routerLinkActiveOptions]="{ exact: false }" *mifosxHasPermission="'CREATE_JOURNALENTRY'">
+          <mat-icon matListIcon>
+            <fa-icon icon="plus" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine #createJournalEntry>{{ 'labels.menus.Create Journal Entry' | translate }}</a>
+        </mat-list-item>
+        <mat-list-item [routerLink]="['/accounting/chart-of-accounts']" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'tooltips.Chart Of Accounts' | translate }}" routerLinkActive="active-menu"
+          [routerLinkActiveOptions]="{ exact: false }" *mifosxHasPermission="'READ_GLACCOUNT'">
+          <mat-icon matListIcon>
+            <fa-icon icon="sitemap" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine #chartOfAccounts>{{ 'labels.menus.Chart of Accounts' | translate }}</a>
+        </mat-list-item>
+      </mat-nav-list>
+
+      <!-- Reports Section -->
+      <div class="nav-item-sep" *mifosxHasPermission="'READ_REPORT'">
+        <mat-divider></mat-divider>
+        <span class="text-muted">{{ 'labels.menus.Reports' | translate }}</span>
+      </div>
+      <mat-nav-list>
+        <mat-list-item [routerLink]="['/reports']" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'labels.menus.All' | translate }}" routerLinkActive="active-menu"
+          [routerLinkActiveOptions]="{ exact: true }" *mifosxHasPermission="'READ_REPORT'">
+          <mat-icon matListIcon>
+            <fa-icon icon="chart-bar" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.All' | translate }}</a>
+        </mat-list-item>
+        <mat-list-item [routerLink]="['/reports', 'Client']" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'labels.menus.Clients' | translate }}" routerLinkActive="active-menu"
+          *mifosxHasPermission="'READ_REPORT'">
+          <mat-icon matListIcon>
+            <fa-icon icon="user" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.Clients' | translate }}</a>
+        </mat-list-item>
+        <mat-list-item [routerLink]="['/reports', 'Loan']" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'labels.menus.Loans' | translate }}" routerLinkActive="active-menu"
+          *mifosxHasPermission="'READ_REPORT'">
+          <mat-icon matListIcon>
+            <fa-icon icon="money-bill-alt" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.Loans' | translate }}</a>
+        </mat-list-item>
+        <mat-list-item [routerLink]="['/reports', 'Savings']" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'labels.menus.Savings' | translate }}" routerLinkActive="active-menu"
+          *mifosxHasPermission="'READ_REPORT'">
+          <mat-icon matListIcon>
+            <fa-icon icon="piggy-bank" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.Savings' | translate }}</a>
+        </mat-list-item>
+        <mat-list-item [routerLink]="['/reports', 'Fund']" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'labels.menus.Funds' | translate }}" routerLinkActive="active-menu"
+          *mifosxHasPermission="'READ_REPORT'">
+          <mat-icon matListIcon>
+            <fa-icon icon="hand-holding-usd" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.Funds' | translate }}</a>
+        </mat-list-item>
+        <mat-list-item [routerLink]="['/reports', 'Accounting']" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'labels.menus.Accounting' | translate }}" routerLinkActive="active-menu"
+          *mifosxHasPermission="'READ_REPORT'">
+          <mat-icon matListIcon>
+            <fa-icon icon="money-check" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.Accounting' | translate }}</a>
+        </mat-list-item>
+      </mat-nav-list>
+
+      <!-- Admin Section -->
+      <div class="nav-item-sep" *mifosxHasPermission="['READ_USER', 'READ_ROLE']">
+        <mat-divider></mat-divider>
+        <span class="text-muted">{{ 'labels.menus.Admin' | translate }}</span>
+      </div>
+      <mat-nav-list>
+        <mat-list-item [routerLink]="['/appusers']" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'labels.menus.Users' | translate }}" routerLinkActive="active-menu"
+          [routerLinkActiveOptions]="{ exact: false }" *mifosxHasPermission="'READ_USER'">
+          <mat-icon matListIcon>
+            <fa-icon icon="user-shield" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.Users' | translate }}</a>
+        </mat-list-item>
+        <mat-list-item [routerLink]="['/organization']" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'labels.menus.Organization' | translate }}" routerLinkActive="active-menu"
+          [routerLinkActiveOptions]="{ exact: false }" *mifosxHasPermission="'READ_OFFICE'">
+          <mat-icon matListIcon>
+            <fa-icon icon="university" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.Organization' | translate }}</a>
+        </mat-list-item>
+        <mat-list-item [routerLink]="['/system']" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'labels.menus.System' | translate }}" routerLinkActive="active-menu"
+          [routerLinkActiveOptions]="{ exact: false }" *mifosxHasPermission="'READ_CONFIGURATION'">
+          <mat-icon matListIcon>
+            <fa-icon icon="cogs" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.System' | translate }}</a>
+        </mat-list-item>
+        <mat-list-item [routerLink]="['/products']" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'labels.menus.Products' | translate }}" routerLinkActive="active-menu"
+          [routerLinkActiveOptions]="{ exact: false }" *mifosxHasPermission="'READ_PRODUCT'">
+          <mat-icon matListIcon>
+            <fa-icon icon="briefcase" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.Products' | translate }}</a>
+        </mat-list-item>
+        <mat-list-item [routerLink]="['/templates']" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'labels.menus.Templates' | translate }}" routerLinkActive="active-menu"
+          [routerLinkActiveOptions]="{ exact: false }" *mifosxHasPermission="'READ_TEMPLATE'">
+          <mat-icon matListIcon>
+            <fa-icon icon="file-alt" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.Templates' | translate }}</a>
+        </mat-list-item>
+      </mat-nav-list>
+
+      <!-- Configuration Wizard -->
+      <div class="nav-item-sep" *mifosxHasPermission="'READ_CONFIG_WIZARD'">
+        <mat-divider></mat-divider>
+        <span class="text-muted">{{ 'labels.menus.Configuration Wizard' | translate }}</span>
+      </div>
+      <mat-nav-list>
+        <mat-list-item (click)="openConfigWizard()" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'labels.menus.Configuration Wizard' | translate }}"
+          *mifosxHasPermission="'READ_CONFIG_WIZARD'">
+          <mat-icon matListIcon>
+            <fa-icon icon="info" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.Configuration Wizard' | translate }}</a>
+        </mat-list-item>
+      </mat-nav-list>
+
+      <!-- Utilities -->
+      <div class="nav-item-sep">
+        <mat-divider></mat-divider>
+        <span class="text-muted">{{ 'labels.menus.Utilities' | translate }}</span>
+      </div>
+      <mat-nav-list>
+        <mat-list-item (click)="showKeyboardShortcuts()" [matTooltipPosition]="tooltipPosition"
+          matTooltip="{{ 'tooltips.Keyboard Shortcuts' | translate }}">
+          <mat-icon matListIcon>
+            <fa-icon icon="keyboard" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.Keyboard Shortcuts' | translate }}</a>
+        </mat-list-item>
+        <mat-list-item [matTooltipPosition]="tooltipPosition" matTooltip="{{ 'tooltips.Help' | translate }}">
+          <mat-icon matListIcon (click)="help()">
+            <fa-icon icon="question-circle" size="sm"></fa-icon>
+          </mat-icon>
+          <a matLine>{{ 'labels.menus.Help' | translate }}</a>
+        </mat-list-item>
+        <!-- <mat-list-item>
+          <mat-icon matListIcon (click)="toggleSidenav()">
+            @if (!sidenavCollapsed) {
+            <fa-icon icon="chevron-left"></fa-icon>
+            }
+            @if (sidenavCollapsed) {
+            <fa-icon icon="chevron-right"></fa-icon>
+            }
+          </mat-icon>
+          
+        </mat-list-item> -->
+      </mat-nav-list>
+      <button mat-icon-button (click)="toggleSidenav()" class="" matTooltip="{{ 'tooltips.Toggle Collapse' | translate }}"
+        class="hide-lt-md toggle-button" tabindex="0">
+        @if (!sidenavCollapsed) {
+       <mat-icon>keyboard_arrow_left</mat-icon>
+      }
+      @if (sidenavCollapsed) {
+        <mat-icon>keyboard_arrow_right</mat-icon>
+        }
+      </button>
+    </div>
+  </div>
+</div>
+
+<ng-template #templateLogo let-popover="popover">
+  <h2>{{ 'labels.text.Home' | translate }}</h2>
+  <p class="mw300">{{ 'labels.text.Welcome page logo from anywhere' | translate }}</p>
+  <div class="layout-row align-end gap-2px responsive-column">
+    <button mat-raised-button color="warn" (click)="popover.close(); configurationWizardService.closeConfigWizard()">
+      {{ 'labels.buttons.Close' | translate }}
+    </button>
+    <button mat-raised-button color="primary" (click)="popover.close(); previousStep()">
+      {{ 'labels.buttons.Back' | translate }}
+    </button>
+    <button mat-raised-button color="primary"
+      (click)="popover.close(); showPopover(templateUserPanel, userPanel, 'bottom', true)">
+      {{ 'labels.buttons.Next' | translate }}
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #templateUserPanel let-popover="popover">
+  <h2>{{ 'labels.menus.User Panel' | translate }}</h2>
+  <p class="mw300">{{ 'labels.text.Section Buttons' | translate }}</p>
+  <div class="layout-row align-end gap-2px responsive-column">
+    <button mat-raised-button color="warn" (click)="popover.close(); configurationWizardService.closeConfigWizard()">
+      {{ 'labels.buttons.Close' | translate }}
+    </button>
+    <button mat-raised-button color="primary"
+      (click)="popover.close(); showPopover(templateLogo, logo, 'bottom', true)">
+      {{ 'labels.buttons.Back' | translate }}
+    </button>
+    <button mat-raised-button color="primary"
+      (click)="popover.close(); showPopover(templateFrequentlyAccessed, frequentlyAccessed, 'bottom', true)">
+      {{ 'labels.buttons.Next' | translate }}
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #templateFrequentlyAccessed let-popover="popover">
+  <h2>{{ 'labels.menus.Frequently Accessed' | translate }}</h2>
+  <p class="mw300">{{ 'labels.text.Shortcut to the frequently accessed components' | translate }}</p>
+  <div class="layout-row align-end gap-2px responsive-column">
+    <button mat-raised-button color="warn" (click)="popover.close(); configurationWizardService.closeConfigWizard()">
+      {{ 'labels.buttons.Close' | translate }}
+    </button>
+    <button mat-raised-button color="primary"
+      (click)="popover.close(); showPopover(templateUserPanel, userPanel, 'bottom', true)">
+      {{ 'labels.buttons.Back' | translate }}
+    </button>
+    <button mat-raised-button color="primary"
+      (click)="popover.close(); showPopover(templateDashboard, dashboard, 'bottom', true)">
+      {{ 'labels.buttons.Next' | translate }}
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #templateDashboard let-popover="popover">
+  <h2>{{ 'labels.menus.Dashboard' | translate }}</h2>
+  <p class="mw300">{{ 'labels.text.User Dashboard Component' | translate }}</p>
+  <div class="layout-row align-end gap-2px responsive-column">
+    <button mat-raised-button color="warn" (click)="popover.close(); configurationWizardService.closeConfigWizard()">
+      {{ 'labels.buttons.Close' | translate }}
+    </button>
+    <button mat-raised-button color="primary"
+      (click)="popover.close(); showPopover(templateFrequentlyAccessed, frequentlyAccessed, 'bottom', true)">
+      {{ 'labels.buttons.Back' | translate }}
+    </button>
+    <button mat-raised-button color="primary"
+      (click)="popover.close(); showPopover(templateNavigation, navigation, 'bottom', true)">
+      {{ 'labels.buttons.Next' | translate }}
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #templateNavigation let-popover="popover">
+  <h2>{{ 'labels.menus.Navigation' | translate }}</h2>
+  <p class="mw300">{{ 'labels.text.User Entity navigation screen' | translate }}</p>
+  <div class="layout-row align-end gap-2px responsive-column">
+    <button mat-raised-button color="warn" (click)="popover.close(); configurationWizardService.closeConfigWizard()">
+      {{ 'labels.buttons.Close' | translate }}
+    </button>
+    <button mat-raised-button color="primary"
+      (click)="popover.close(); showPopover(templateDashboard, dashboard, 'bottom', true)">
+      {{ 'labels.buttons.Back' | translate }}
+    </button>
+    <button mat-raised-button color="primary"
+      (click)="popover.close(); showPopover(templateFrequentPostings, frequentPostings, 'top', true)">
+      {{ 'labels.buttons.Next' | translate }}
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #templateFrequentPostings let-popover="popover">
+  <h2>{{ 'labels.menus.Frequent Postings' | translate }}</h2>
+  <p class="mw300">{{ 'labels.text.Shortcut accounting rules' | translate }}</p>
+  <div class="layout-row align-end gap-2px responsive-column">
+    <button mat-raised-button color="warn" (click)="popover.close(); configurationWizardService.closeConfigWizard()">
+      {{ 'labels.buttons.Close' | translate }}
+    </button>
+    <button mat-raised-button color="primary"
+      (click)="popover.close(); showPopover(templateNavigation, navigation, 'bottom', true)">
+      {{ 'labels.buttons.Back' | translate }}
+    </button>
+    <button mat-raised-button color="primary"
+      (click)="popover.close(); showPopover(templateCreateJournalEntry, createJournalEntry, 'top', true)">
+      {{ 'labels.buttons.Next' | translate }}
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #templateCreateJournalEntry let-popover="popover">
+  <h2>{{ 'labels.menus.Create Journal Entry' | translate }}</h2>
+  <p class="mw300">{{ 'labels.text.Shortcut entry screen' | translate }}</p>
+  <div class="layout-row align-end gap-2px responsive-column">
+    <button mat-raised-button color="warn" (click)="popover.close(); configurationWizardService.closeConfigWizard()">
+      {{ 'labels.buttons.Close' | translate }}
+    </button>
+    <button mat-raised-button color="primary"
+      (click)="popover.close(); showPopover(templateFrequentPostings, frequentPostings, 'top', true)">
+      {{ 'labels.buttons.Back' | translate }}
+    </button>
+    <button mat-raised-button color="primary"
+      (click)="popover.close(); showPopover(templateChartOfAccounts, chartOfAccounts, 'top', true)">
+      {{ 'labels.buttons.Next' | translate }}
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #templateChartOfAccounts let-popover="popover">
+  <h2>{{ 'labels.menus.Chart of Accounts' | translate }}</h2>
+  <p class="mw300">{{ 'labels.text.Shortcut accounts screen' | translate }}</p>
+  <div class="layout-row align-end gap-2px responsive-column">
+    <button mat-raised-button color="warn" (click)="popover.close(); configurationWizardService.closeConfigWizard()">
+      {{ 'labels.buttons.Close' | translate }}
+    </button>
+    <button mat-raised-button color="primary"
+      (click)="popover.close(); showPopover(templateCreateJournalEntry, createJournalEntry, 'top', true)">
+      {{ 'labels.buttons.Back' | translate }}
+    </button>
+    <button mat-raised-button color="primary" (click)="popover.close(); nextStep()">
+      {{ 'labels.buttons.Next' | translate }}
+    </button>
+  </div>
+</ng-template>

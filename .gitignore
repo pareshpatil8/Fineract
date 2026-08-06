@@ -1,0 +1,4 @@
+*.jar
+*.war
+backend/BOOT-INF/
+obsidian-notes/

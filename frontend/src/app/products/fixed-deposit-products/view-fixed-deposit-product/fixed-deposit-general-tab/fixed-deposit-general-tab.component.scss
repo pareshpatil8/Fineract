@@ -1,0 +1,92 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+:host {
+  display: block;
+}
+
+.container {
+  // width: 100%;
+}
+
+.tab-container {
+  padding: var(--md-sys-spacing-4);
+  margin: var(--md-sys-spacing-4);
+}
+
+.mat-h3 {
+  margin-top: var(--md-sys-spacing-3) !important;
+  font-weight: 300;
+  color: var(--md-sys-color-primary);
+}
+
+.mat-elevation-z1 {
+  margin: var(--md-sys-spacing-4) 0 var(--md-sys-spacing-5);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-small);
+  overflow: hidden;
+}
+
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: var(--md-sys-typescale-title-small-weight);
+  color: var(--md-sys-color-on-surface);
+}
+
+span {
+  margin: var(--md-sys-spacing-2) 0;
+}
+
+.mat-card .mat-divider-horizontal.mat-divider-inset {
+  margin: 0 0 var(--md-sys-spacing-2);
+}
+
+.margin-t {
+  margin-top: var(--md-sys-spacing-4);
+}
+
+table {
+  width: 100%;
+
+  th {
+    font-weight: var(--md-sys-typescale-title-small-weight);
+    font-size: var(--md-sys-typescale-title-small-size);
+    color: var(--md-sys-color-on-surface-variant);
+    padding: var(--md-sys-spacing-3) var(--md-sys-spacing-4);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  td {
+    padding: var(--md-sys-spacing-3) var(--md-sys-spacing-4);
+    font-size: var(--md-sys-typescale-body-medium-size);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  tr.incentives-row {
+    height: 0;
+
+    > td {
+      padding: 0;
+    }
+
+    .incentives {
+      overflow: hidden;
+    }
+
+    .mat-card {
+      border-radius: 0;
+
+      > h4 {
+        font-weight: var(--md-sys-typescale-title-small-weight);
+        margin: var(--md-sys-spacing-2) 0 0;
+      }
+    }
+  }
+}

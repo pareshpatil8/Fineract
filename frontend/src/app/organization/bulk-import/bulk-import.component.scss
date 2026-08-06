@@ -1,0 +1,126 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+.container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+mat-card {
+  border-radius: var(--md-sys-shape-corner-large);
+  box-shadow: var(--md-sys-elevation-1);
+  padding: 10px;
+  background-color: var(--md-sys-color-surface);
+}
+
+.mat-mdc-nav-list {
+  padding-top: 0;
+
+  .mat-mdc-list-item {
+    height: auto !important;
+    min-height: 48px;
+    margin-bottom: 2px;
+    border-radius: var(--md-sys-shape-corner-medium);
+    transition: all var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--md-sys-color-primary) 5%, transparent);
+      transform: translateX(4px);
+    }
+
+    .menu-list-item-content {
+      padding: 8px 0;
+    }
+
+    .menu-left-section {
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      overflow: hidden;
+
+      mat-icon {
+        color: var(--md-sys-color-primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 4px;
+        flex-shrink: 0;
+      }
+
+      .menu-text-content {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        padding-top: 4px;
+
+        .menu-title {
+          font-weight: 500;
+          color: var(--md-sys-color-on-surface);
+          line-height: 1.2;
+        }
+
+        .menu-explanation {
+          color: var(--md-sys-color-on-surface-variant);
+          font-size: var(--md-sys-typescale-body-small-size);
+          margin-top: 6px;
+          line-height: 1.4;
+          opacity: 0.8;
+          white-space: normal;
+          overflow-wrap: anywhere;
+          word-break: normal;
+        }
+      }
+    }
+
+    .menu-right-section {
+      align-self: center;
+      margin-left: auto;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+
+      &:focus-visible {
+        outline: 2px solid var(--md-sys-color-primary);
+        outline-offset: 2px;
+        border-radius: var(--md-sys-shape-corner-medium);
+      }
+
+      fa-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--md-sys-color-outline);
+        transition:
+          transform var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard),
+          color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+      }
+
+      fa-icon.rotated {
+        transform: rotate(180deg);
+        color: var(--md-sys-color-primary);
+      }
+
+      &:hover fa-icon {
+        color: var(--md-sys-color-primary);
+      }
+    }
+  }
+}
+
+@media (width <= 768px) {
+  .container {
+    padding: 10px;
+  }
+}

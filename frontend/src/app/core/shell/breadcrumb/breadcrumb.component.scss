@@ -1,0 +1,112 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+@use 'assets/styles/helper';
+
+.breadcrumb-wrapper {
+  margin: 0 1rem;
+  overflow-wrap: break-word;
+  padding: var(--md-sys-spacing-6) 0 var(--md-sys-spacing-3);
+}
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.title-row {
+  display: flex;
+  align-items: stretch;
+}
+
+.breadcrumb-title {
+  display: block;
+  font-size: var(--md-sys-typescale-headline-small-size);
+  font-weight: 700;
+  color: var(--md-sys-color-on-surface);
+  letter-spacing: -0.022em;
+  line-height: var(--md-sys-typescale-headline-small-line-height);
+  padding-left: 0px;
+  border-left: 1px;
+  animation: bc-slide-in 0.2s ease-out both;
+}
+
+.breadcrumb-trail {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0 0 0 calc(0.75rem + 3px);
+  margin: 0;
+  gap: 0;
+}
+
+.breadcrumb-item {
+  display: flex;
+  align-items: center;
+  font-size: var(--md-sys-typescale-body-small-size);
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.breadcrumb-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--md-sys-color-primary);
+  text-decoration: none;
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  padding: 0.125rem 0.3rem;
+  border-radius: var(--md-sys-shape-corner-extra-small);
+  transition:
+    background-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+    color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+  }
+
+  &--home {
+    mat-icon {
+      font-size: 1rem;
+      width: 1rem;
+      height: 1rem;
+      line-height: 1;
+    }
+  }
+}
+
+.breadcrumb-text {
+  color: var(--md-sys-color-on-surface-variant);
+  padding: 0.125rem 0.3rem;
+}
+
+.breadcrumb-current {
+  color: var(--md-sys-color-outline);
+  font-weight: 400;
+  padding: 0.125rem 0.3rem;
+}
+
+.breadcrumb-chevron {
+  color: var(--md-sys-color-outline-variant);
+  font-size: 1.15rem;
+  line-height: 1;
+  margin: 0 0.05rem;
+  user-select: none;
+}
+
+@keyframes bc-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

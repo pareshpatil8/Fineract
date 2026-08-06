@@ -1,0 +1,196 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+.container {
+  padding: var(--md-sys-spacing-6);
+
+  .layout-column,
+  .layout-gt-sm-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: var(--md-sys-spacing-5);
+    flex-wrap: nowrap;
+    gap: var(--md-sys-spacing-5);
+
+    &.align-gt-sm-start-center {
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: var(--md-sys-spacing-4);
+      flex: 1;
+      min-width: 0;
+
+      &.m-r-30 {
+        margin-right: var(--md-sys-spacing-7);
+      }
+
+      mat-form-field {
+        min-width: 200px;
+        flex: 1;
+
+        &.search-box {
+          width: auto;
+        }
+
+        + mat-form-field {
+          margin-left: var(--md-sys-spacing-4);
+        }
+      }
+
+      mat-checkbox {
+        white-space: nowrap;
+        flex-shrink: 0;
+        margin-left: var(--md-sys-spacing-4);
+
+        &.m-r-10 {
+          margin-right: var(--md-sys-spacing-3);
+        }
+      }
+    }
+
+    .action-button {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      margin-left: auto;
+
+      &.gap-25px {
+        gap: var(--md-sys-spacing-6);
+      }
+
+      button {
+        white-space: nowrap;
+
+        fa-icon {
+          &.m-r-10,
+          &.m-r-20 {
+            margin-right: var(--md-sys-spacing-3);
+          }
+        }
+      }
+    }
+  }
+
+  // Table styling
+  .bordered-table {
+    width: 100%;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-medium);
+    overflow: hidden;
+    margin-top: var(--md-sys-spacing-4);
+
+    .select-row {
+      cursor: pointer;
+
+      &:hover {
+        background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 4%, transparent);
+      }
+    }
+
+    th,
+    td {
+      padding: var(--md-sys-spacing-3) var(--md-sys-spacing-4);
+    }
+
+    th {
+      font-weight: var(--md-sys-typescale-title-small-weight);
+      color: var(--md-sys-color-on-surface-variant);
+      font-size: var(--md-sys-typescale-title-small-size);
+      letter-spacing: var(--md-sys-typescale-title-small-tracking);
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    }
+
+    tr {
+      border-bottom: 1px solid var(--md-sys-color-outline-variant);
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+
+  // Paginator styling
+  mat-paginator {
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+    margin-top: 0;
+  }
+
+  // Progress bar
+  mat-progress-bar {
+    margin: 0;
+  }
+}
+
+// Responsive design
+@media (width <= 768px) {
+  .container {
+    padding: var(--md-sys-spacing-4);
+
+    .layout-column,
+    .layout-gt-sm-row {
+      flex-wrap: wrap;
+
+      .search-box {
+        width: 100%;
+        margin-right: 0 !important;
+        margin-bottom: var(--md-sys-spacing-4);
+        flex-wrap: wrap;
+
+        mat-form-field {
+          min-width: 150px;
+          margin-bottom: var(--md-sys-spacing-3);
+
+          + mat-form-field {
+            margin-left: 0;
+          }
+        }
+
+        mat-checkbox {
+          margin-left: 0;
+          margin-top: var(--md-sys-spacing-3);
+        }
+      }
+
+      .action-button {
+        margin-left: 0;
+        width: 100%;
+        justify-content: center;
+
+        &.gap-25px {
+          gap: var(--md-sys-spacing-4);
+        }
+      }
+    }
+  }
+}
+
+// Table styles
+table {
+  width: 100%;
+
+  tr.select-row:hover {
+    cursor: pointer;
+  }
+}
+
+// Utility classes
+.m-r-10 {
+  margin-right: 10px !important;
+}
+
+.m-r-20 {
+  margin-right: 20px !important;
+}
+
+.m-r-30 {
+  margin-right: 30px !important;
+}

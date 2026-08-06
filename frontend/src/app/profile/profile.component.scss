@@ -1,0 +1,100 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+.container {
+  max-width: 37rem;
+  padding: 0.25rem 1rem 1rem;
+
+  mat-card {
+    margin-bottom: 1rem;
+    padding: 1.5rem;
+    box-shadow: var(--md-sys-elevation-1);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    border-radius: var(--md-sys-shape-corner-medium);
+    background-color: var(--md-sys-color-surface-container-lowest);
+    transition:
+      background-color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard),
+      border-color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+
+    .layout-row-wrap {
+      display: grid;
+      grid-template-columns: 50% 50%;
+      gap: 1rem;
+
+      .info-box {
+        display: flex;
+        flex-direction: column;
+        padding: 0.75rem;
+        border: 1px solid var(--md-sys-color-outline-variant);
+        border-radius: var(--md-sys-shape-corner-medium);
+        background-color: var(--md-sys-color-surface-container-low);
+
+        .header {
+          font-weight: 600;
+          margin-bottom: 0.5rem;
+          font-size: var(--md-sys-typescale-title-medium-size);
+          color: var(--md-sys-color-on-surface);
+        }
+      }
+    }
+  }
+
+  .content {
+    div {
+      margin: 1rem 0;
+      overflow-wrap: break-word;
+      color: var(--md-sys-color-on-surface);
+
+      &.header {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        font-size: var(--md-sys-typescale-title-medium-size);
+        color: var(--md-sys-color-on-surface);
+      }
+    }
+  }
+
+  table {
+    width: 100%;
+    margin-top: 1rem;
+    border-collapse: collapse;
+
+    th {
+      font-weight: 600;
+      text-align: left;
+      color: var(--md-sys-color-on-surface-variant);
+      background-color: var(--md-sys-color-surface-container);
+    }
+
+    td {
+      padding: 0.75rem;
+      border: 1px solid var(--md-sys-color-outline-variant);
+      color: var(--md-sys-color-on-surface);
+    }
+
+    tr:hover {
+      background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 4%, transparent);
+    }
+  }
+}
+
+.container table th,
+.container table td {
+  border-top: 1px solid var(--md-sys-color-outline-variant);
+}
+
+th.mat-header-cell:not(:first-of-type),
+td.mat-cell:not(:first-of-type) {
+  border-left: 1px solid var(--md-sys-color-outline-variant);
+}
+
+.mat-elevation-z1 {
+  margin: 0.5rem 0;
+  box-shadow: var(--md-sys-elevation-1);
+  border-radius: var(--md-sys-shape-corner-medium);
+}

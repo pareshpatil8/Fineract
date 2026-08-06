@@ -1,0 +1,105 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+.step-content {
+  padding: 16px 0;
+}
+
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 480px;
+}
+
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  margin: 8px 0;
+  background-color: var(--md-sys-color-error-container);
+  border-radius: 4px;
+  color: var(--md-sys-color-on-error-container);
+
+  mat-icon {
+    color: var(--md-sys-color-error);
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.vendor-error-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  // margin: 12px 0;
+  background-color: var(--md-sys-color-tertiary-container);
+  border-radius: 4px;
+  border-left: 4px solid var(--md-sys-color-status-pending);
+  color: var(--md-sys-color-on-tertiary-container);
+
+  mat-icon {
+    color: var(--md-sys-color-status-pending);
+    font-size: 24px;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  span {
+    flex: 1;
+    font-size: 14px;
+  }
+
+  button {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    mat-spinner {
+      display: inline-block;
+    }
+
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 15px;
+      margin: 0;
+    }
+  }
+}
+
+::ng-deep .step-actions {
+  margin-top: 16px;
+
+  button {
+    mat-spinner {
+      display: inline-block;
+      margin-right: 8px;
+    }
+  }
+
+  .mdc-button__label {
+    span {
+      display: flex;
+      align-items: center;
+    }
+}
+}
+
+::ng-deep .mat-mdc-select-arrow-wrapper {
+  align-items: center !important;
+}
+
+::ng-deep .mat-vertical-content {
+  padding: 0px 24px !important;
+}

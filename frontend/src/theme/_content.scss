@@ -1,0 +1,115 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+@use '@angular/material' as mat;
+@use 'sass:map';
+
+@mixin account-view-component-theme($theme) {
+  mifosx-view-bulk-import {
+    .cover {
+      background-color: var(--md-sys-color-surface-container-lowest);
+      margin-top: 1%;
+    }
+  }
+
+  mifosx-clients {
+    .status {
+      color: var(--md-sys-color-on-surface);
+    }
+  }
+
+  mifosx-clients-view,
+  mifosx-centers-view,
+  mifosx-fixed-deposit-account-view,
+  mifosx-loans-view,
+  mifosx-shares-account-view,
+  mifosx-recurring-deposits-account-view,
+  mifosx-savings-account-view {
+    .account-card {
+      margin: 0 auto;
+      max-width: 90rem;
+      width: 90%;
+      padding: 0;
+
+      i,
+      img:hover {
+        cursor: pointer;
+      }
+
+      .header {
+        background-color: var(--md-sys-color-primary);
+        padding: 1%;
+      }
+
+      .header-title-group {
+        .account-card-title {
+          color: var(--md-sys-color-on-primary);
+          width: 90%;
+        }
+
+        p {
+          color: var(--md-sys-color-on-primary);
+        }
+
+        .account-overview {
+          border: none;
+          max-width: 240px;
+          font-size: var(--md-sys-typescale-body-medium-size);
+
+          tr:nth-child(even) {
+            background-color: transparent;
+          }
+        }
+      }
+
+      .profile-image-container {
+        margin: 1%;
+
+        .profile-image {
+          object-fit: cover;
+          border-radius: var(--md-sys-shape-corner-large);
+        }
+
+        .signature {
+          background-color: var(--md-sys-color-primary);
+        }
+      }
+
+      .account-actions {
+        align-self: flex-end;
+        margin: 0 1%;
+
+        i {
+          margin-bottom: 2px;
+          margin-right: 4px;
+        }
+      }
+
+      .navigation-tabs {
+        background-color: var(--md-sys-color-surface-container);
+        overflow: auto;
+      }
+
+      .content {
+        .savings-account-tables {
+          padding: 1%;
+          margin: 1%;
+
+          .table-headers {
+            margin: 0;
+            padding: 6px;
+          }
+
+          td {
+            padding: 3px;
+          }
+        }
+      }
+    }
+  }
+}

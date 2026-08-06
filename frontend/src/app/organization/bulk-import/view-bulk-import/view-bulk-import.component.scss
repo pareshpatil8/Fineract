@@ -1,0 +1,154 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+.container {
+  padding: var(--md-sys-spacing-6);
+  max-width: 100%;
+
+  .gap-2percent {
+    display: flex;
+    flex-direction: row;
+    gap: 2%;
+    margin-bottom: var(--md-sys-spacing-6);
+    align-items: stretch;
+
+    @media (width <= 768px) {
+      flex-direction: column;
+    }
+
+    mat-card {
+      flex: 1;
+      padding: var(--md-sys-spacing-6);
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--md-sys-shape-corner-large);
+      min-height: 315px;
+
+      h3 {
+        margin: 0 0 var(--md-sys-spacing-5);
+        font-weight: 500;
+        color: var(--md-sys-color-on-surface);
+      }
+
+      h4 {
+        font-weight: 400;
+        margin: 0px;
+        color: var(--md-sys-color-on-surface-variant);
+      }
+
+      mat-card-content {
+        padding: 0;
+        margin-bottom: var(--md-sys-spacing-5);
+
+        mat-form-field {
+          width: 100%;
+          margin-bottom: var(--md-sys-spacing-4);
+        }
+      }
+
+      .flex-13 {
+        margin-top: 0px;
+        padding-top: 0px;
+
+        button {
+          padding: var(--md-sys-spacing-3) var(--md-sys-spacing-6);
+          font-weight: 500;
+          // width: 100%;
+          float: right;
+        }
+      }
+
+      .flex-spacer {
+        flex: 1;
+        min-height: var(--md-sys-spacing-5);
+      }
+
+      mifosx-file-upload {
+        margin: 0;
+        flex-grow: 0;
+        padding-top: 0 !important;
+      }
+
+      mat-hint {
+        margin: 0px;
+        font-size: var(--md-sys-typescale-label-small-size);
+        color: var(--md-sys-color-on-surface-variant);
+      }
+
+      .flex.cover {
+        flex-grow: 1;
+      }
+    }
+  }
+
+  mat-card:last-child {
+    padding: 24px;
+    border-radius: var(--md-sys-shape-corner-large);
+    position: relative;
+
+    .documents {
+      margin: var(--md-sys-spacing-4) 0 var(--md-sys-spacing-5);
+      font-weight: 500;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .m-b-10 {
+      position: absolute;
+      right: var(--md-sys-spacing-6);
+      top: var(--md-sys-spacing-6);
+      margin-bottom: 0;
+
+      button {
+        padding: var(--md-sys-spacing-2) var(--md-sys-spacing-4);
+      }
+    }
+  }
+}
+
+.imports-table {
+  overflow: auto;
+  // margin-top: var(--md-sys-spacing-4);
+  // border-radius: var(--md-sys-shape-corner-medium);
+
+  table {
+    width: 100%;
+
+    th {
+      font-weight: var(--md-sys-typescale-title-small-weight);
+      padding: 9px 16px;
+      color: var(--md-sys-color-on-surface-variant);
+    }
+
+    td {
+      padding: 10px;
+      color: var(--md-sys-color-on-surface);
+    }
+
+    .select-row:hover {
+      background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 4%, transparent);
+    }
+  }
+}
+
+.mat-paginator {
+  margin-top: var(--md-sys-spacing-4);
+}
+
+:host ::ng-deep .mat-mdc-paginator-outer-container {
+  border-top: none !important;
+  border:1px solid var(--md-sys-color-outline-variant);
+  border-bottom-right-radius: 4px;
+  border-bottom-left-radius: 4px;
+}
+
+:host ::ng-deep  .mat-mdc-table {
+  border-top-right-radius: 4px !important;
+  border-top-left-radius: 4px !important;
+  border-bottom-left-radius: 0px !important;
+  border-bottom-right-radius: 0px !important;
+}

@@ -1,0 +1,63 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+.status-active {
+  color: var(--md-sys-color-status-active);
+}
+
+.status-inactive {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+.status-deleted {
+  color: var(--md-sys-color-on-surface);
+}
+
+.status-pending {
+  color: var(--md-sys-color-status-pending);
+}
+
+.status-approved {
+  color: var(--md-sys-color-primary);
+}
+
+.status-overpaid {
+  color: var(--md-sys-color-status-overpaid);
+}
+
+.status-chargeoff {
+  color: var(--md-sys-color-status-pending);
+}
+
+.status-active-overdue {
+  color: var(--md-sys-color-error);
+}
+
+.status-block {
+  color: var(--md-sys-color-error);
+}
+
+.status-matured {
+  color: var(--md-sys-color-status-matured);
+}
+
+.subStatus-contract-termination {
+  color: var(--md-sys-color-outline);
+}
+
+.mat-step-header .mat-step-icon-state-done {
+  background-color: var(--md-sys-color-status-active);
+
+  .status-transfer-progress {
+    color: var(--md-sys-color-status-matured);
+  }
+
+  .status-transfer-hold {
+    color: var(--md-sys-color-error);
+  }
+}

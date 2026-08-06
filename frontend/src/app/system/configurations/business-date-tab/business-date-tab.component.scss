@@ -1,0 +1,299 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+/* ─── Layout ─────────────────────────────────────────── */
+
+.bdt-wrapper {
+  padding: 28px 24px;
+  min-width: 100%;
+}
+
+.bdt-card {
+  border-radius: 12px !important;
+  overflow: hidden;
+  padding: 0 !important;
+  box-shadow: 0 2px 16px rgb(0 0 0 / 9%) !important;
+}
+
+/* ─── Header ─────────────────────────────────────────── */
+
+.bdt-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+  background: linear-gradient(120deg, var(--md-sys-color-primary) 0%, var(--md-sys-color-primary) 60%, var(--md-sys-color-primary) 100%);
+  color: var(--md-sys-color-surface);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.bdt-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bdt-header-icon {
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+.bdt-title {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.bdt-config-badge {
+  font-family: 'Courier New', 'Lucida Console', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2px;
+  background: rgb(255 255 255 / 13%);
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 20px;
+  padding: 3px 10px;
+  color: rgb(255 255 255 / 88%);
+  white-space: nowrap;
+}
+
+.bdt-format-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.bdt-format-label {
+  font-size: 0.65rem;
+  opacity: 0.58;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.bdt-format-value {
+  font-family: 'Courier New', 'Lucida Console', monospace;
+  font-size: 0.8rem;
+  background: rgb(255 255 255 / 11%);
+  padding: 2px 9px;
+  border-radius: 4px;
+  letter-spacing: 0.6px;
+}
+
+/* ─── Disabled state ─────────────────────────────────── */
+
+.bdt-disabled-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 52px 32px;
+  gap: 14px;
+  text-align: center;
+}
+
+.bdt-disabled-icon {
+  font-size: 2.4rem;
+  color: var(--md-sys-color-on-surface-variant);
+  opacity: 0.5;
+}
+
+.bdt-disabled-message {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--md-sys-color-on-surface-variant);
+  max-width: 360px;
+  line-height: 1.5;
+}
+
+.bdt-disabled-code {
+  font-family: 'Courier New', monospace;
+  font-size: 0.78rem;
+  background: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 4px;
+  padding: 4px 12px;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* ─── Date rows ──────────────────────────────────────── */
+
+.bdt-form {
+  padding: 0;
+}
+
+.bdt-row {
+  display: flex;
+  align-items: center;
+  padding: 22px 28px;
+  gap: 20px;
+  transition:
+    background 0.18s ease,
+    border-left 0.18s ease;
+  border-left: 3px solid transparent;
+
+  &:hover {
+    background: rgb(0 0 0 / 1.5%);
+  }
+
+  &--active {
+    background: rgb(26 35 126 / 3.5%);
+    border-left-color: var(--md-sys-color-primary);
+  }
+}
+
+.bdt-row-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 200px;
+  flex-shrink: 0;
+}
+
+.bdt-row-icon {
+  width: 15px;
+  text-align: center;
+  font-size: 0.88rem;
+
+  &--business {
+    color: var(--md-sys-color-primary);
+    opacity: 0.8;
+  }
+
+  &--cob {
+    color: var(--md-sys-color-status-active);
+    opacity: 0.8;
+  }
+}
+
+.bdt-row-type {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--md-sys-color-on-surface);
+  white-space: nowrap;
+}
+
+.bdt-row-value {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+.bdt-date-chip {
+  font-family: 'Courier New', 'Lucida Console', monospace;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--md-sys-color-primary);
+  background: color-mix(in srgb, var(--md-sys-color-primary) 8%, var(--md-sys-color-surface));
+  border: 1px solid color-mix(in srgb, var(--md-sys-color-primary) 25%, var(--md-sys-color-surface));
+  border-radius: 6px;
+  padding: 6px 16px;
+  letter-spacing: 0.5px;
+
+  &--cob {
+    color: var(--md-sys-color-status-active);
+    background: color-mix(in srgb, var(--md-sys-color-status-active) 8%, var(--md-sys-color-surface));
+    border-color: color-mix(in srgb, var(--md-sys-color-status-active) 25%, var(--md-sys-color-surface));
+  }
+}
+
+.bdt-datepicker {
+  width: 100%;
+  max-width: 300px;
+  margin-bottom: -1.25em;
+}
+
+/* ─── Actions ────────────────────────────────────────── */
+
+.bdt-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.bdt-edit-btn {
+  color: var(--md-sys-color-primary) !important;
+  opacity: 0.75;
+  transition: opacity 0.15s;
+
+  &:hover {
+    opacity: 1;
+  }
+
+  &--cob {
+    color: var(--md-sys-color-status-active) !important;
+  }
+}
+
+.bdt-btn-icon {
+  margin-right: 6px;
+}
+
+.bdt-submit-btn {
+  font-size: 0.84rem;
+  height: 36px;
+  line-height: 36px;
+  padding: 0 16px;
+}
+
+.bdt-cancel-btn {
+  font-size: 0.84rem;
+  height: 36px;
+  line-height: 36px;
+  padding: 0 14px;
+  color: var(--md-sys-color-on-surface-variant) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+}
+
+.bdt-row-divider {
+  margin: 0 28px !important;
+}
+
+/* ─── Responsive ─────────────────────────────────────── */
+
+@media (width <= 620px) {
+  .bdt-wrapper {
+    padding: 16px 12px;
+  }
+
+  .bdt-header {
+    padding: 16px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .bdt-format-meta {
+    align-items: flex-start;
+  }
+
+  .bdt-row {
+    flex-wrap: wrap;
+    padding: 18px 20px;
+    gap: 12px;
+  }
+
+  .bdt-row-label {
+    min-width: 100%;
+  }
+
+  .bdt-row-value {
+    min-width: 100%;
+  }
+
+  .bdt-row-actions {
+    min-width: 100%;
+    justify-content: flex-start;
+  }
+
+  .bdt-datepicker {
+    max-width: 100%;
+  }
+}

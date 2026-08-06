@@ -1,0 +1,33 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+.card {
+  min-width: 18.5rem;
+  padding: 0;
+
+  .header {
+    :where(#office) {
+      margin-bottom: -1.2em;
+
+      :where(mat-label) {
+        color: var(--md-sys-color-on-surface);
+      }
+    }
+  }
+
+  :where(#timescale) {
+    margin: 2% 50%;
+    transform: translateX(-50%);
+  }
+
+  .fallback {
+    overflow-x: auto;
+    max-width: 100%;
+    min-height: 16.5rem;
+  }
+}

@@ -1,0 +1,35 @@
+/**
+ * Copyright since 2025 Mifos Initiative
+ *
+ * This Source Code Form is subject to the terms of the Mozilla Public
+ * License, v. 2.0. If a copy of the MPL was not distributed with this
+ * file, You can obtain one at http://mozilla.org/MPL/2.0/.
+ */
+
+.account-card {
+  .center-meeting {
+    align-self: flex-end;
+    width: 100%;
+
+    div,
+    ng-template > div {
+      background-color: var(--md-sys-color-primary);
+
+      p {
+        color: var(--md-sys-color-on-primary);
+        padding: 0 var(--md-sys-spacing-3);
+      }
+    }
+  }
+}
+
+.meetingDetails {
+  float: right;
+  margin-right: var(--md-sys-spacing-3);
+  border: 1px solid var(--md-sys-color-outline);
+  padding: var(--md-sys-spacing-3);
+}
+
+.make-flex {
+  display: flex;
+}

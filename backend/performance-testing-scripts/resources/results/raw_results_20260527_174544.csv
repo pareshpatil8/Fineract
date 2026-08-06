@@ -1,0 +1,100 @@
+timeStamp,elapsed,label,responseCode,threadName,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,Latency,SampleCount,ErrorCount,Hostname,IdleTime,Connect
+1779884147391,1040,GET - Client by ID,200,Fineract Load Test - Banking Operations 1-1,true,,1188,290,2,2,1040,1,0,ReBIT-DST-AIL01,0,221
+1779884148528,1281,GET - Clients List (Paginated),200,Fineract Load Test - Banking Operations 1-2,true,,18019,331,3,3,1281,1,0,ReBIT-DST-AIL01,0,13
+1779884150154,118,GET - Clients List (Paginated),200,Fineract Load Test - Banking Operations 1-1,true,,18019,331,3,3,118,1,0,ReBIT-DST-AIL01,0,0
+1779884152206,121,GET - Clients List (Paginated),200,Fineract Load Test - Banking Operations 1-2,true,,18019,331,4,4,121,1,0,ReBIT-DST-AIL01,0,0
+1779884150284,2142,GET - Loan by ID,200,Fineract Load Test - Banking Operations 1-3,true,,19783,305,4,4,2142,1,0,ReBIT-DST-AIL01,0,13
+1779884152370,866,GET - Run Report (Client Listing),200,Fineract Load Test - Banking Operations 1-1,true,,14108,356,5,5,866,1,0,ReBIT-DST-AIL01,0,0
+1779884153277,148,GET - Loan by ID,200,Fineract Load Test - Banking Operations 1-4,true,,19636,305,5,5,147,1,0,ReBIT-DST-AIL01,0,7
+1779884154640,201,GET - Savings Account Summary,200,Fineract Load Test - Banking Operations 1-3,true,,3560,319,5,5,201,1,0,ReBIT-DST-AIL01,0,0
+1779884154866,154,GET - Savings Transactions,200,Fineract Load Test - Banking Operations 1-1,true,,8279,324,5,5,154,1,0,ReBIT-DST-AIL01,0,0
+1779884155401,114,GET - Run Report (Active Loans),403,Fineract Load Test - Banking Operations 1-2,false,,1018,406,5,5,114,1,1,ReBIT-DST-AIL01,0,0
+1779884155435,116,GET - Clients List (Paginated),200,Fineract Load Test - Banking Operations 1-5,true,,18019,331,5,5,115,1,0,ReBIT-DST-AIL01,0,7
+1779884155806,94,GET - Clients List (Paginated),200,Fineract Load Test - Banking Operations 1-4,true,,18019,331,5,5,94,1,0,ReBIT-DST-AIL01,0,0
+1779884156624,66,GET - Loan by ID,200,Fineract Load Test - Banking Operations 1-2,true,,19775,305,5,5,65,1,0,ReBIT-DST-AIL01,0,0
+1779884157242,17,GET - Savings Account Summary,200,Fineract Load Test - Banking Operations 1-5,true,,3560,319,5,5,17,1,0,ReBIT-DST-AIL01,0,0
+1779884158730,84,GET - Run Report (Client Listing),200,Fineract Load Test - Banking Operations 1-4,true,,14108,356,5,5,84,1,0,ReBIT-DST-AIL01,0,0
+1779884159116,361,POST - Submit Loan Application,200,Fineract Load Test - Banking Operations 1-1,true,,633,929,5,5,361,1,0,ReBIT-DST-AIL01,0,0
+1779884159778,354,GET - GL Journal Entries,200,Fineract Load Test - Banking Operations 1-3,true,,550,349,5,5,353,1,0,ReBIT-DST-AIL01,0,0
+1779884160314,27,GET - Savings Transactions,200,Fineract Load Test - Banking Operations 1-4,true,,8279,324,5,5,27,1,0,ReBIT-DST-AIL01,0,0
+1779884161424,23,GET - GL Journal Entries,200,Fineract Load Test - Banking Operations 1-5,true,,550,349,5,5,23,1,0,ReBIT-DST-AIL01,0,0
+1779884161630,15,GET - Savings Account Summary,200,Fineract Load Test - Banking Operations 1-1,true,,3560,319,5,5,15,1,0,ReBIT-DST-AIL01,0,0
+1779884162297,19,GET - Savings Transactions,200,Fineract Load Test - Banking Operations 1-3,true,,8279,324,5,5,19,1,0,ReBIT-DST-AIL01,0,0
+1779884162979,22,GET - Savings Account Summary,200,Fineract Load Test - Banking Operations 1-1,true,,3560,319,5,5,22,1,0,ReBIT-DST-AIL01,0,0
+1779884163145,191,POST - Create Client,200,Fineract Load Test - Banking Operations 1-2,true,,636,701,5,5,191,1,0,ReBIT-DST-AIL01,0,0
+1779884163903,44,GET - Loan Repayment Schedule,200,Fineract Load Test - Banking Operations 1-5,true,,19366,319,5,5,44,1,0,ReBIT-DST-AIL01,0,0
+1779884164500,76,POST - Create Client,200,Fineract Load Test - Banking Operations 1-4,true,,636,701,5,5,75,1,0,ReBIT-DST-AIL01,0,0
+1779884165272,67,GET - Search Clients,200,Fineract Load Test - Banking Operations 1-1,true,,867,332,5,5,67,1,0,ReBIT-DST-AIL01,0,0
+1779884165276,73,GET - Client by ID,200,Fineract Load Test - Banking Operations 1-2,true,,1188,290,5,5,73,1,0,ReBIT-DST-AIL01,0,0
+1779884167399,81,GET - Savings Account Summary,200,Fineract Load Test - Banking Operations 1-4,true,,3560,319,5,5,81,1,0,ReBIT-DST-AIL01,0,0
+1779884167775,11,GET - Savings Account Summary,200,Fineract Load Test - Banking Operations 1-1,true,,3560,319,5,5,11,1,0,ReBIT-DST-AIL01,0,0
+1779884168300,94,GET - Loan by ID,200,Fineract Load Test - Banking Operations 1-2,true,,19731,305,5,5,93,1,0,ReBIT-DST-AIL01,0,0
+1779884168530,140,POST - Create Client,200,Fineract Load Test - Banking Operations 1-5,true,,636,701,5,5,140,1,0,ReBIT-DST-AIL01,0,0
+1779884168703,67,POST - Create Client,200,Fineract Load Test - Banking Operations 1-3,true,,636,701,5,5,67,1,0,ReBIT-DST-AIL01,0,0
+1779884168791,14,GET - Client by ID,200,Fineract Load Test - Banking Operations 1-1,true,,1188,290,5,5,14,1,0,ReBIT-DST-AIL01,0,0
+1779884170160,13,GET - Client by ID,200,Fineract Load Test - Banking Operations 1-5,true,,1188,290,5,5,13,1,0,ReBIT-DST-AIL01,0,0
+1779884170230,190,GET - Loan by ID,200,Fineract Load Test - Banking Operations 1-4,true,,19756,305,5,5,190,1,0,ReBIT-DST-AIL01,0,0
+1779884171249,15,GET - Savings Transactions,200,Fineract Load Test - Banking Operations 1-3,true,,8279,324,5,5,15,1,0,ReBIT-DST-AIL01,0,0
+1779884171526,26,GET - Client by ID,200,Fineract Load Test - Banking Operations 1-5,true,,1188,290,5,5,25,1,0,ReBIT-DST-AIL01,0,0
+1779884171779,9,GET - Search Clients,200,Fineract Load Test - Banking Operations 1-2,true,,869,333,5,5,9,1,0,ReBIT-DST-AIL01,0,0
+1779884172515,42,GET - Run Report (Client Listing),200,Fineract Load Test - Banking Operations 1-4,true,,14728,356,5,5,41,1,0,ReBIT-DST-AIL01,0,0
+1779884172760,30,GET - Client by ID,200,Fineract Load Test - Banking Operations 1-3,true,,1188,290,5,5,30,1,0,ReBIT-DST-AIL01,0,0
+1779884173618,73,GET - Savings Account Summary,200,Fineract Load Test - Banking Operations 1-2,true,,3560,319,5,5,73,1,0,ReBIT-DST-AIL01,0,0
+1779884174069,30,GET - Run Report (Active Loans),403,Fineract Load Test - Banking Operations 1-5,false,,1018,406,5,5,30,1,1,ReBIT-DST-AIL01,0,0
+1779884174081,56,POST - Create Client,200,Fineract Load Test - Banking Operations 1-1,true,,636,701,5,5,56,1,0,ReBIT-DST-AIL01,0,0
+1779884174814,13,GET - Savings Account Summary,200,Fineract Load Test - Banking Operations 1-4,true,,3560,319,5,5,13,1,0,ReBIT-DST-AIL01,0,0
+1779884175546,53,GET - Loan by ID,200,Fineract Load Test - Banking Operations 1-1,true,,19764,305,5,5,52,1,0,ReBIT-DST-AIL01,0,0
+1779884175686,81,GET - Loan Repayment Schedule,200,Fineract Load Test - Banking Operations 1-5,true,,19427,318,5,5,81,1,0,ReBIT-DST-AIL01,0,0
+1779884175882,14,GET - Savings Transactions,200,Fineract Load Test - Banking Operations 1-2,true,,8279,324,5,5,14,1,0,ReBIT-DST-AIL01,0,0
+1779884176490,60,GET - Run Report (Loans Pending Approval),403,Fineract Load Test - Banking Operations 1-3,false,,1042,366,5,5,60,1,1,ReBIT-DST-AIL01,0,0
+1779884176806,12,GET - Client by ID,200,Fineract Load Test - Banking Operations 1-4,true,,1188,290,5,5,12,1,0,ReBIT-DST-AIL01,0,0
+1779884177121,122,GET - Loan Repayment Schedule,200,Fineract Load Test - Banking Operations 1-5,true,,19401,319,5,5,122,1,0,ReBIT-DST-AIL01,0,0
+1779884178476,96,GET - Clients List (Paginated),200,Fineract Load Test - Banking Operations 1-3,true,,18449,331,5,5,95,1,0,ReBIT-DST-AIL01,0,0
+1779884180360,29,GET - Run Report (Loans Pending Approval),403,Fineract Load Test - Banking Operations 1-1,false,,1042,366,5,5,29,1,1,ReBIT-DST-AIL01,0,0
+1779884180391,204,POST - Savings Deposit,200,Fineract Load Test - Banking Operations 1-4,true,,659,649,5,5,204,1,0,ReBIT-DST-AIL01,0,0
+1779884180594,49,GET - Loan by ID,200,Fineract Load Test - Banking Operations 1-3,true,,19775,304,5,5,49,1,0,ReBIT-DST-AIL01,0,0
+1779884181166,69,POST - Submit Loan Application,200,Fineract Load Test - Banking Operations 1-2,true,,633,929,5,5,69,1,0,ReBIT-DST-AIL01,0,0
+1779884181748,91,POST - Savings Deposit,200,Fineract Load Test - Banking Operations 1-5,true,,659,649,5,5,91,1,0,ReBIT-DST-AIL01,0,0
+1779884182223,8,GET - Client by ID,200,Fineract Load Test - Banking Operations 1-1,true,,1184,289,5,5,8,1,0,ReBIT-DST-AIL01,0,0
+1779884182280,8,GET - Client by ID,200,Fineract Load Test - Banking Operations 1-4,true,,1188,290,5,5,8,1,0,ReBIT-DST-AIL01,0,0
+1779884183040,46,GET - Loan by ID,200,Fineract Load Test - Banking Operations 1-5,true,,19775,305,5,5,46,1,0,ReBIT-DST-AIL01,0,0
+1779884183494,123,GET - Loan by ID,200,Fineract Load Test - Banking Operations 1-1,true,,19779,305,5,5,123,1,0,ReBIT-DST-AIL01,0,0
+1779884183947,33,GET - Loan Repayment Schedule,200,Fineract Load Test - Banking Operations 1-2,true,,19436,319,5,5,32,1,0,ReBIT-DST-AIL01,0,0
+1779884185329,32,POST - Create Client,200,Fineract Load Test - Banking Operations 1-3,true,,636,701,5,5,32,1,0,ReBIT-DST-AIL01,0,0
+1779884185458,19,GET - Run Report (Loans Pending Approval),403,Fineract Load Test - Banking Operations 1-4,false,,1042,366,5,5,18,1,1,ReBIT-DST-AIL01,0,0
+1779884186484,90,GET - Clients List (Paginated),200,Fineract Load Test - Banking Operations 1-1,true,,18535,331,5,5,90,1,0,ReBIT-DST-AIL01,0,0
+1779884186860,10,GET - Savings Account Summary,200,Fineract Load Test - Banking Operations 1-3,true,,3560,319,5,5,10,1,0,ReBIT-DST-AIL01,0,0
+1779884187484,13,GET - Run Report (Loans Pending Approval),403,Fineract Load Test - Banking Operations 1-5,false,,1042,366,5,5,13,1,1,ReBIT-DST-AIL01,0,0
+1779884188237,14,GET - Savings Transactions,200,Fineract Load Test - Banking Operations 1-4,true,,8279,324,5,5,14,1,0,ReBIT-DST-AIL01,0,0
+1779884188802,31,GET - GL Journal Entries,200,Fineract Load Test - Banking Operations 1-2,true,,550,349,5,5,31,1,0,ReBIT-DST-AIL01,0,0
+1779884189111,25,GET - GL Journal Entries,200,Fineract Load Test - Banking Operations 1-3,true,,550,349,5,5,25,1,0,ReBIT-DST-AIL01,0,0
+1779884190119,100,GET - Clients List (Paginated),200,Fineract Load Test - Banking Operations 1-5,true,,18535,331,5,5,100,1,0,ReBIT-DST-AIL01,0,0
+1779884190592,11,GET - Savings Account Summary,200,Fineract Load Test - Banking Operations 1-4,true,,3560,319,5,5,10,1,0,ReBIT-DST-AIL01,0,0
+1779884191087,135,POST - Submit Loan Application,200,Fineract Load Test - Banking Operations 1-1,true,,633,928,5,5,135,1,0,ReBIT-DST-AIL01,0,0
+1779884191725,13,GET - Savings Transactions,200,Fineract Load Test - Banking Operations 1-2,true,,8279,324,5,5,13,1,0,ReBIT-DST-AIL01,0,0
+1779884192102,15,GET - Savings Account Summary,200,Fineract Load Test - Banking Operations 1-3,true,,3560,319,5,5,15,1,0,ReBIT-DST-AIL01,0,0
+1779884192789,8,GET - Client by ID,200,Fineract Load Test - Banking Operations 1-2,true,,1188,290,5,5,8,1,0,ReBIT-DST-AIL01,0,0
+1779884192909,17,GET - Client by ID,200,Fineract Load Test - Banking Operations 1-5,true,,1188,290,5,5,17,1,0,ReBIT-DST-AIL01,0,0
+1779884193049,46,GET - Loan by ID,200,Fineract Load Test - Banking Operations 1-4,true,,19782,305,5,5,46,1,0,ReBIT-DST-AIL01,0,0
+1779884193741,81,GET - Loan by ID,200,Fineract Load Test - Banking Operations 1-3,true,,19764,305,5,5,80,1,0,ReBIT-DST-AIL01,0,0
+1779884193943,32,GET - Loan Repayment Schedule,200,Fineract Load Test - Banking Operations 1-2,true,,19431,319,5,5,31,1,0,ReBIT-DST-AIL01,0,0
+1779884194076,174,GET - Loan by ID,200,Fineract Load Test - Banking Operations 1-1,true,,19763,304,5,5,174,1,0,ReBIT-DST-AIL01,0,0
+1779884195094,20,GET - Client by ID,200,Fineract Load Test - Banking Operations 1-5,true,,1188,290,5,5,20,1,0,ReBIT-DST-AIL01,0,0
+1779884196299,12,GET - Run Report (Loans Pending Approval),403,Fineract Load Test - Banking Operations 1-1,false,,1042,366,5,5,12,1,1,ReBIT-DST-AIL01,0,0
+1779884196287,185,POST - Submit Loan Application,200,Fineract Load Test - Banking Operations 1-4,true,,633,929,5,5,185,1,0,ReBIT-DST-AIL01,0,0
+1779884196533,15,GET - Client by ID,200,Fineract Load Test - Banking Operations 1-3,true,,1184,289,5,5,15,1,0,ReBIT-DST-AIL01,0,0
+1779884198143,71,POST - Savings Deposit,200,Fineract Load Test - Banking Operations 1-2,true,,659,649,5,5,71,1,0,ReBIT-DST-AIL01,0,0
+1779884198647,36,POST - Create Client,200,Fineract Load Test - Banking Operations 1-5,true,,636,701,5,5,36,1,0,ReBIT-DST-AIL01,0,0
+1779884198834,48,GET - Loan by ID,200,Fineract Load Test - Banking Operations 1-1,true,,19783,305,5,5,47,1,0,ReBIT-DST-AIL01,0,0
+1779884199436,8,GET - Savings Account Summary,200,Fineract Load Test - Banking Operations 1-4,true,,3556,318,5,5,8,1,0,ReBIT-DST-AIL01,0,0
+1779884199762,6,GET - Client by ID,200,Fineract Load Test - Banking Operations 1-5,true,,1188,290,5,5,6,1,0,ReBIT-DST-AIL01,0,0
+1779884200262,45,GET - Loan by ID,200,Fineract Load Test - Banking Operations 1-1,true,,19684,305,5,5,45,1,0,ReBIT-DST-AIL01,0,0
+1779884200651,24,GET - Savings Transactions,200,Fineract Load Test - Banking Operations 1-2,true,,8279,324,5,5,24,1,0,ReBIT-DST-AIL01,0,0
+1779884201889,81,POST - Submit Loan Application,200,Fineract Load Test - Banking Operations 1-3,true,,632,928,5,5,81,1,0,ReBIT-DST-AIL01,0,0
+1779884202503,10,GET - GL Journal Entries,200,Fineract Load Test - Banking Operations 1-4,true,,550,349,5,5,10,1,0,ReBIT-DST-AIL01,0,0
+1779884203054,19,GET - GL Accounts (Chart of Accounts),200,Fineract Load Test - Banking Operations 1-2,true,,510,331,5,5,19,1,0,ReBIT-DST-AIL01,0,0
+1779884203076,8,GET - Savings Account Summary,200,Fineract Load Test - Banking Operations 1-1,true,,3560,319,5,5,8,1,0,ReBIT-DST-AIL01,0,0
+1779884204214,9,GET - GL Journal Entries,200,Fineract Load Test - Banking Operations 1-5,true,,550,349,4,4,9,1,0,ReBIT-DST-AIL01,0,0
+1779884204209,97,GET - Clients List (Paginated),200,Fineract Load Test - Banking Operations 1-2,true,,18621,331,3,3,97,1,0,ReBIT-DST-AIL01,0,0
+1779884204498,11,GET - Client by ID,200,Fineract Load Test - Banking Operations 1-4,true,,1188,290,2,2,11,1,0,ReBIT-DST-AIL01,0,0
+1779884204802,90,GET - Clients List (Paginated),200,Fineract Load Test - Banking Operations 1-3,true,,18621,331,1,1,90,1,0,ReBIT-DST-AIL01,0,0
