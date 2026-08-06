@@ -540,6 +540,17 @@ Set `MIFOS_PRODUCTION_MODE_ENABLE_RBAC=true` to activate permission-based UI con
 - **PLD Officer (AML)**: Anti-money laundering monitoring
 - **Product Owner**: Product and system configuration
 
+## Recent UI Enhancements
+
+The following UI improvements are available on the `ui-changes-clean` branch:
+
+- **Dark Mode** — Full dark/light theme toggle using Angular Material theming tokens. Respects system preference and persists user choice.
+- **Collection Sheet** — Staff name column added, improved group filtering by office.
+- **Staff Name Display** — Loan officer name shown in loan and client tables.
+- **OnPush Change Detection** — Performance improvement applied across multiple components.
+- **Label Title Case** — ~100+ field labels in `en-US.json` normalized to Title Case for consistency.
+- **Login Template Fix** — Removed nested HTML comment that caused NG5002 Angular build error.
+
 ## Releases
 
 ### 1.0.0 (Tag: 1.0.0-fineract1.11)

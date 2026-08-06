@@ -699,7 +699,20 @@ tasklist | findstr java
 
 ---
 
-## 9. File Reference
+## 9. Recent UI Changes (ui-changes-clean branch)
+
+| Change | Details |
+|--------|---------|
+| Dark mode | Full dark/light theme toggle via Angular Material theming |
+| Collection sheet | Staff name column added, group filtering improved |
+| Staff name display | Loan officer / staff name shown in relevant tables |
+| OnPush change detection | Performance improvements across multiple components |
+| Label Title Case | ~100+ field labels in `en-US.json` converted to Title Case |
+| Login template fix | Removed nested HTML comment causing NG5002 build error |
+
+---
+
+## 10. File Reference
 
 ```
 Fineract/

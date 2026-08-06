@@ -1,6 +1,6 @@
 # Mifos X Web Application — Development Guide
 
-> **Last Updated**: 2026-05-15
+> **Last Updated**: 2026-08-06
 > **Reference**: [Mifos User Manual](https://mifosforge.jira.com/wiki/spaces/docs/pages/52035622/User+Manual)
 > **Objective**: Comprehensive guide for ongoing development, design-system migration, and feature implementation.
 

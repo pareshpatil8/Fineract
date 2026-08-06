@@ -44,6 +44,13 @@ Refer strictly to these external sources for layout and token values:
 *   **Do** use standard semantic Tailwind classes configured from the design system (e.g., `text-primary`, `bg-surface-100`).
 *   Ensure full dark/light mode compatibility if tokens exist in the Design System.
 
+## Recent Changes (ui-changes-clean branch)
+- Dark mode: full dark/light theme toggle via Angular Material theming
+- Collection sheet: staff name column, improved group filtering
+- OnPush change detection applied across components for performance
+- ~100+ labels fixed to Title Case in en-US.json
+- Login template: removed nested HTML comment (NG5002 fix)
+
 ## Important Note
 
 Use Context7 to check up-to-date documentation when needed for the implementation of new libraries or frameworks, or adding features using them

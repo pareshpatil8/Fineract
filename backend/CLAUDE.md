@@ -69,6 +69,9 @@ curl -s -k -X GET "https://localhost:8443/fineract-provider/api/v1/clients?limit
 PGPASSWORD=admin123 psql -h localhost -p 5432 -U fineract -d fineract_default
 ```
 
+## Frontend UI Changes (ui-changes-clean branch)
+The frontend on this branch includes: dark mode toggle, collection sheet staff name column, OnPush change detection, Title Case labels fix (~100+ fields), and login template NG5002 build fix.
+
 ## Known Issues
 - Run Report endpoints (`/runreports/Active%20Loans%20-%20Summary`, `/runreports/Loans%20Pending%20Approval`) return 403 for default user
 - JMeter auth: use JSR223 PreProcessor with Groovy to compute Base64 token (the auth API endpoint returns 401 when called from JMeter due to Spring Security filter order)
